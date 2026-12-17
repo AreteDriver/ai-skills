@@ -148,7 +148,7 @@ if echo "$command" | grep -qiE "find[[:space:]]+[^[:space:]]*\.(claude|cursor|co
     block_command "find -delete on whole LLM client config tree"
 fi
 # find -delete with -name matching critical config filenames (any path).
-if echo "$command" | grep -qiE "find[[:space:]].*-name[[:space:]]+["']?(mcp|settings|keybindings|\.mcp|mcp_config|CLAUDE)[^[:space:]]*\.(json|md)["']?.*-delete" 2>/dev/null; then
+if echo "$command" | grep -qiE "find[[:space:]].*-name[[:space:]]+[\"']?(mcp|settings|keybindings|\.mcp|mcp_config|CLAUDE)[^[:space:]]*\.(json|md)[\"']?.*-delete" 2>/dev/null; then
     block_command "find -delete targeting critical config filename"
 fi
 

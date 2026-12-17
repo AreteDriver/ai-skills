@@ -20,7 +20,7 @@ MANIFESTS_DIR = os.path.join(REPO_ROOT, "manifests")
 def _load_manifests():
     """Load all individual manifest files."""
     manifests = []
-    for path in glob.glob(os.path.join(MANIFESTS_DIR, "*.json")):
+    for path in sorted(glob.glob(os.path.join(MANIFESTS_DIR, "*.json"))):
         if os.path.basename(path) == "_index.json":
             continue
         with open(path) as f:
