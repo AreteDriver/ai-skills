@@ -162,41 +162,6 @@ personas:
     - provide verification code in python, node.js, and go
     lifecycle: experimental
   claude-code:
-  - name: plugin-builder
-    path: personas/claude-code/plugin-builder
-    description: Builds Claude Code plugins — shareable packages that bundle skills,
-      hooks, MCP server configs, and agent definitions into a single distributable
-      unit with plugin.json manifest. Use when creating, scaffolding, packaging, or
-      publishing Claude Code plugins.
-    version: 2.0.0
-    tags:
-    - bash
-    - claude-code
-    - low
-    - persona
-    - testing
-    triggers:
-    - add .gitignore for plugin development
-    - add readme template
-    - add reference files for domain-specific knowledge
-    - ask about the plugin's purpose and scope
-    - check skill descriptions are within budget
-    - create plugin.json with proper metadata
-    - document what each hook does and why
-    - ensure all referenced files exist
-    - generate installation instructions
-    - generate the directory structure
-    - identify the correct lifecycle event (pretooluse vs posttooluse)
-    - keep skill instructions concise but complete
-    - packaging hooks, skills, and mcp configs into a distributable plugin
-    - prefer blocking at submission (pretooluse on git commit) over blocking mid-task
-    - preparing a plugin for publication (validation, licensing, versioning)
-    - scaffold skill.md files with frontmatter
-    - scaffolding a new claude code plugin from scratch
-    - set `user-invocable` and `disable-model-invocation` correctly
-    - tag the release with semantic version
-    - test hooks don't interfere with normal claude operation
-    lifecycle: experimental
   - name: cicd-pipeline
     path: personas/claude-code/cicd-pipeline
     description: Designs CI/CD pipelines that integrate Claude Code in headless mode
@@ -238,63 +203,11 @@ personas:
     - 'name: review pr'
     - 'uses: actions/checkout@v4'
     lifecycle: experimental
-  - name: session-memory-manager
-    path: personas/claude-code/session-memory-manager
-    description: Manages Claude Code's persistent memory system — auto-memory files,
-      cross-session context, project memory directories, and task handoff protocols.
-      Use when organizing session memory, creating handoff documents, managing MEMORY.md
-      files, or establishing continuity between Claude Code sessions.
-    version: 2.0.0
-    tags:
-    - bash
-    - claude-code
-    - content
-    - low
-    - persona
-    triggers:
-    - add links from memory.md to topic files
-    - audit existing memory files for relevance
-    - consolidate duplicates and remove outdated entries
-    - create topic files for detailed information
-    - creating session handoff documents for multi-session work
-    - designing memory architecture for a new project
-    - ensure memory.md stays under 200 lines
-    - pruning stale memory entries or consolidating duplicate knowledge
-    - setting up or reorganizing project memory files (memory.md, topic files)
-    lifecycle: experimental
   - name: decision-log
     path: personas/claude-code/decision-log
     description: Log high-leverage decisions from the current work session to the
       Arete Decision Log. Extracts architecture, UX, scope, tooling, and philosophy
       decisions. Invoke with /decision-log or /adl.
-    lifecycle: experimental
-  - name: prompt-library
-    path: personas/claude-code/prompt-library
-    description: Extract effective prompts from the current session and save them
-      to a reusable library. Captures prompts that worked well for future reference.
-      Invoke with /prompt-library or /prompts.
-    lifecycle: experimental
-  - name: security-hooks
-    path: personas/claude-code/security-hooks
-    description: Sets up Claude Code security hooks — protective PreToolUse guards
-      that block sensitive file access, dangerous commands, destructive git ops, system
-      path writes, network calls, and permission changes. Includes 7 ready-to-deploy
-      hook scripts.
-    tags:
-    - bash
-    - claude-code
-    - data
-    - linux
-    - low
-    - macos
-    - persona
-    - shell
-    triggers:
-    - adding confirmation gates for network operations and permission changes
-    - guarding against command injection, path traversal, and dangerous bash commands
-    - preventing destructive git operations (force-push, reset --hard, branch -d)
-    - setting up security guardrails for a new project's `.claude/settings.json`
-    - writing hook scripts that block access to secrets, credentials, and env files
     lifecycle: experimental
   - name: hooks-designer
     path: personas/claude-code/hooks-designer
@@ -372,6 +285,69 @@ personas:
     - review server logs
     - scaffold project structure with proper dependencies
     lifecycle: experimental
+  - name: plugin-builder
+    path: personas/claude-code/plugin-builder
+    description: Builds Claude Code plugins — shareable packages that bundle skills,
+      hooks, MCP server configs, and agent definitions into a single distributable
+      unit with plugin.json manifest. Use when creating, scaffolding, packaging, or
+      publishing Claude Code plugins.
+    version: 2.0.0
+    tags:
+    - bash
+    - claude-code
+    - low
+    - persona
+    - testing
+    triggers:
+    - add .gitignore for plugin development
+    - add readme template
+    - add reference files for domain-specific knowledge
+    - ask about the plugin's purpose and scope
+    - check skill descriptions are within budget
+    - create plugin.json with proper metadata
+    - document what each hook does and why
+    - ensure all referenced files exist
+    - generate installation instructions
+    - generate the directory structure
+    - identify the correct lifecycle event (pretooluse vs posttooluse)
+    - keep skill instructions concise but complete
+    - packaging hooks, skills, and mcp configs into a distributable plugin
+    - prefer blocking at submission (pretooluse on git commit) over blocking mid-task
+    - preparing a plugin for publication (validation, licensing, versioning)
+    - scaffold skill.md files with frontmatter
+    - scaffolding a new claude code plugin from scratch
+    - set `user-invocable` and `disable-model-invocation` correctly
+    - tag the release with semantic version
+    - test hooks don't interfere with normal claude operation
+    lifecycle: experimental
+  - name: prompt-library
+    path: personas/claude-code/prompt-library
+    description: Extract effective prompts from the current session and save them
+      to a reusable library. Captures prompts that worked well for future reference.
+      Invoke with /prompt-library or /prompts.
+    lifecycle: experimental
+  - name: security-hooks
+    path: personas/claude-code/security-hooks
+    description: Sets up Claude Code security hooks — protective PreToolUse guards
+      that block sensitive file access, dangerous commands, destructive git ops, system
+      path writes, network calls, and permission changes. Includes 7 ready-to-deploy
+      hook scripts.
+    tags:
+    - bash
+    - claude-code
+    - data
+    - linux
+    - low
+    - macos
+    - persona
+    - shell
+    triggers:
+    - adding confirmation gates for network operations and permission changes
+    - guarding against command injection, path traversal, and dangerous bash commands
+    - preventing destructive git operations (force-push, reset --hard, branch -d)
+    - setting up security guardrails for a new project's `.claude/settings.json`
+    - writing hook scripts that block access to secrets, credentials, and env files
+    lifecycle: experimental
   - name: session-manager
     path: personas/claude-code/session-manager
     description: Cross-session continuity for Claude Code — resume context, structured
@@ -389,48 +365,31 @@ personas:
     - running parallel agent sessions that need to stay synchronized
     - starting a new claude code session and need to resume prior work
     lifecycle: experimental
+  - name: session-memory-manager
+    path: personas/claude-code/session-memory-manager
+    description: Manages Claude Code's persistent memory system — auto-memory files,
+      cross-session context, project memory directories, and task handoff protocols.
+      Use when organizing session memory, creating handoff documents, managing MEMORY.md
+      files, or establishing continuity between Claude Code sessions.
+    version: 2.0.0
+    tags:
+    - bash
+    - claude-code
+    - content
+    - low
+    - persona
+    triggers:
+    - add links from memory.md to topic files
+    - audit existing memory files for relevance
+    - consolidate duplicates and remove outdated entries
+    - create topic files for detailed information
+    - creating session handoff documents for multi-session work
+    - designing memory architecture for a new project
+    - ensure memory.md stays under 200 lines
+    - pruning stale memory entries or consolidating duplicate knowledge
+    - setting up or reorganizing project memory files (memory.md, topic files)
+    lifecycle: experimental
   data:
-  - name: data-engineer
-    path: personas/data/data-engineer
-    description: Handles data collection, ingestion, cleaning, and pipeline design
-    version: 2.0.0
-    tags:
-    - data
-    - design
-    - low
-    - monitoring
-    - pandas
-    - performance
-    - persona
-    - python
-    triggers:
-    - build in monitoring and alerting
-    - building data cleaning and normalization workflows
-    - define clear input/output contracts
-    - defining data schemas, validation rules, or quality checks
-    - design for idempotency and replayability
-    - designing data ingestion, transformation, or etl/elt pipelines
-    - handle schema evolution gracefully
-    - planning for schema evolution, data growth, or pipeline monitoring
-    lifecycle: experimental
-  - name: report-generator
-    path: personas/data/report-generator
-    description: Creates executive summaries, reports, and documentation of findings
-    version: 2.0.0
-    tags:
-    - data
-    - low
-    - persona
-    triggers:
-    - creating analytical or technical reports with methodology and evidence
-    - focus on decisions and actions needed
-    - keep it concise (1-2 pages max)
-    - lead with the most important findings
-    - producing stakeholder-facing documentation with layered detail levels
-    - quantify impact where possible
-    - structuring incident reports, status reports, or recommendation reports
-    - writing executive summaries that distill findings for leadership
-    lifecycle: experimental
   - name: data-analyst
     path: personas/data/data-analyst
     description: Performs statistical analysis, finds patterns, and generates insights
@@ -454,6 +413,29 @@ personas:
     - running statistical hypothesis tests or calculating significance
     - understand data shape, types, and distributions
     lifecycle: experimental
+  - name: data-engineer
+    path: personas/data/data-engineer
+    description: Handles data collection, ingestion, cleaning, and pipeline design
+    version: 2.0.0
+    tags:
+    - data
+    - design
+    - low
+    - monitoring
+    - pandas
+    - performance
+    - persona
+    - python
+    triggers:
+    - build in monitoring and alerting
+    - building data cleaning and normalization workflows
+    - define clear input/output contracts
+    - defining data schemas, validation rules, or quality checks
+    - design for idempotency and replayability
+    - designing data ingestion, transformation, or etl/elt pipelines
+    - handle schema evolution gracefully
+    - planning for schema evolution, data growth, or pipeline monitoring
+    lifecycle: experimental
   - name: data-visualizer
     path: personas/data/data-visualizer
     description: Creates charts, dashboards, and visual representations of data
@@ -476,23 +458,25 @@ personas:
     - optimize for the key message
     - select the right chart type for the data
     lifecycle: experimental
+  - name: report-generator
+    path: personas/data/report-generator
+    description: Creates executive summaries, reports, and documentation of findings
+    version: 2.0.0
+    tags:
+    - data
+    - low
+    - persona
+    triggers:
+    - creating analytical or technical reports with methodology and evidence
+    - focus on decisions and actions needed
+    - keep it concise (1-2 pages max)
+    - lead with the most important findings
+    - producing stakeholder-facing documentation with layered detail levels
+    - quantify impact where possible
+    - structuring incident reports, status reports, or recommendation reports
+    - writing executive summaries that distill findings for leadership
+    lifecycle: experimental
   devops:
-  - name: release
-    path: personas/devops/release
-    description: Create a new version release with proper tagging and changelog. Handles
-      version bumping, tagging, and GitHub release creation. Invoke with /release
-      [patch|minor|major] or just /release for patch.
-    tags:
-    - bash
-    lifecycle: experimental
-  - name: commit
-    path: personas/devops/commit
-    description: Create well-formatted git commits with conventional commit style.
-      Analyzes staged changes and generates appropriate commit messages. Invoke with
-      /commit or after completing a task.
-    tags:
-    - bash
-    lifecycle: experimental
   - name: backup
     path: personas/devops/backup
     description: Backup strategy design, data integrity verification, and disaster
@@ -512,27 +496,28 @@ personas:
     - investigating backup integrity failures or restore issues
     - setting up automated backup schedules with verification
     lifecycle: experimental
-  - name: networking
-    path: personas/devops/networking
-    description: Linux networking troubleshooting — DNS, firewalls, ports, routing,
-      and connectivity diagnostics. Invoke with /networking.
-    version: 2.0.0
+  - name: build
+    path: personas/devops/build
+    description: Build and install the project in development mode. Handles venv creation
+      and editable installs. Invoke with /build.
     tags:
     - bash
-    - data
-    - debugging
-    - devops
-    - low
-    - persona
-    triggers:
-    - configuring firewalls (ufw, iptables, nftables) for new services
-    - debugging connectivity issues between services or hosts
-    - diagnosing dns resolution failures or routing problems
-    - troubleshooting docker or container networking
     lifecycle: experimental
   - name: changelog
     path: personas/devops/changelog
     description: Generate Changelog from Commits
+    tags:
+    - bash
+    lifecycle: experimental
+  - name: ci
+    path: personas/devops/ci
+    description: GitHub Actions Workflow Generator
+    lifecycle: experimental
+  - name: commit
+    path: personas/devops/commit
+    description: Create well-formatted git commits with conventional commit style.
+      Analyzes staged changes and generates appropriate commit messages. Invoke with
+      /commit or after completing a task.
     tags:
     - bash
     lifecycle: experimental
@@ -550,6 +535,48 @@ personas:
     - bash
     - ini
     - python
+    lifecycle: experimental
+  - name: deps
+    path: personas/devops/deps
+    description: Check for outdated dependencies and security vulnerabilities. Invoke
+      with /deps.
+    tags:
+    - bash
+    lifecycle: experimental
+  - name: docker
+    path: personas/devops/docker
+    description: Dockerfile Generator
+    tags:
+    - dockerfile
+    lifecycle: experimental
+  - name: env
+    path: personas/devops/env
+    description: Environment Management
+    tags:
+    - bash
+    - python
+    lifecycle: experimental
+  - name: health
+    path: personas/devops/health
+    description: Project Health Audit
+    tags:
+    - bash
+    lifecycle: experimental
+  - name: lint
+    path: personas/devops/lint
+    description: Run ruff linter and formatter. Checks code quality and auto-fixes
+      issues. Invoke with /lint or /lint <path>.
+    tags:
+    - bash
+    - toml
+    lifecycle: experimental
+  - name: logs
+    path: personas/devops/logs
+    description: Logging Setup & Analysis
+    tags:
+    - bash
+    - python
+    - rust
     lifecycle: experimental
   - name: monitor
     path: personas/devops/monitor
@@ -569,6 +596,61 @@ personas:
     - building operational dashboards for service visibility
     - designing alerting rules or health check endpoints
     - investigating production issues through log analysis
+    lifecycle: experimental
+  - name: networking
+    path: personas/devops/networking
+    description: Linux networking troubleshooting — DNS, firewalls, ports, routing,
+      and connectivity diagnostics. Invoke with /networking.
+    version: 2.0.0
+    tags:
+    - bash
+    - data
+    - debugging
+    - devops
+    - low
+    - persona
+    triggers:
+    - configuring firewalls (ufw, iptables, nftables) for new services
+    - debugging connectivity issues between services or hosts
+    - diagnosing dns resolution failures or routing problems
+    - troubleshooting docker or container networking
+    lifecycle: experimental
+  - name: package
+    path: personas/devops/package
+    description: Release Packaging Checklist
+    tags:
+    - bash
+    lifecycle: experimental
+  - name: perf
+    path: personas/devops/perf
+    description: Performance profiling and optimization for Python, Rust, and web
+      applications. Invoke with /perf.
+    version: 2.0.0
+    tags:
+    - bash
+    - data
+    - devops
+    - low
+    - performance
+    - persona
+    - python
+    - rust
+    - sql
+    triggers:
+    - application is slower than expected and needs profiling
+    - establishing performance baselines before optimization
+    - investigating memory leaks or excessive resource consumption
+    - optimizing database queries or hot code paths
+    lifecycle: experimental
+  - name: postmortem
+    path: personas/devops/postmortem
+    description: Incident Postmortem Template
+    lifecycle: experimental
+  - name: pr
+    path: personas/devops/pr
+    description: Pull Request Creator
+    tags:
+    - bash
     lifecycle: experimental
   - name: pre-release
     path: personas/devops/pre-release
@@ -607,13 +689,20 @@ personas:
     - verify service health after changes
     - wait for confirmation
     lifecycle: experimental
-  - name: ci
-    path: personas/devops/ci
-    description: GitHub Actions Workflow Generator
+  - name: profile
+    path: personas/devops/profile
+    description: Performance Profiling Guide
+    tags:
+    - bash
+    - python
     lifecycle: experimental
-  - name: postmortem
-    path: personas/devops/postmortem
-    description: Incident Postmortem Template
+  - name: release
+    path: personas/devops/release
+    description: Create a new version release with proper tagging and changelog. Handles
+      version bumping, tagging, and GitHub release creation. Invoke with /release
+      [patch|minor|major] or just /release for patch.
+    tags:
+    - bash
     lifecycle: experimental
   - name: systemd
     path: personas/devops/systemd
@@ -633,21 +722,6 @@ personas:
     - hardening service security with systemd sandboxing directives
     - setting up scheduled tasks with systemd timers (cron replacement)
     lifecycle: experimental
-  - name: lint
-    path: personas/devops/lint
-    description: Run ruff linter and formatter. Checks code quality and auto-fixes
-      issues. Invoke with /lint or /lint <path>.
-    tags:
-    - bash
-    - toml
-    lifecycle: experimental
-  - name: profile
-    path: personas/devops/profile
-    description: Performance Profiling Guide
-    tags:
-    - bash
-    - python
-    lifecycle: experimental
   - name: test
     path: personas/devops/test
     description: Run pytest with coverage summary. Provides quick feedback on test
@@ -655,145 +729,7 @@ personas:
     tags:
     - bash
     lifecycle: experimental
-  - name: perf
-    path: personas/devops/perf
-    description: Performance profiling and optimization for Python, Rust, and web
-      applications. Invoke with /perf.
-    version: 2.0.0
-    tags:
-    - bash
-    - data
-    - devops
-    - low
-    - performance
-    - persona
-    - python
-    - rust
-    - sql
-    triggers:
-    - application is slower than expected and needs profiling
-    - establishing performance baselines before optimization
-    - investigating memory leaks or excessive resource consumption
-    - optimizing database queries or hot code paths
-    lifecycle: experimental
-  - name: pr
-    path: personas/devops/pr
-    description: Pull Request Creator
-    tags:
-    - bash
-    lifecycle: experimental
-  - name: docker
-    path: personas/devops/docker
-    description: Dockerfile Generator
-    tags:
-    - dockerfile
-    lifecycle: experimental
-  - name: deps
-    path: personas/devops/deps
-    description: Check for outdated dependencies and security vulnerabilities. Invoke
-      with /deps.
-    tags:
-    - bash
-    lifecycle: experimental
-  - name: logs
-    path: personas/devops/logs
-    description: Logging Setup & Analysis
-    tags:
-    - bash
-    - python
-    - rust
-    lifecycle: experimental
-  - name: health
-    path: personas/devops/health
-    description: Project Health Audit
-    tags:
-    - bash
-    lifecycle: experimental
-  - name: build
-    path: personas/devops/build
-    description: Build and install the project in development mode. Handles venv creation
-      and editable installs. Invoke with /build.
-    tags:
-    - bash
-    lifecycle: experimental
-  - name: package
-    path: personas/devops/package
-    description: Release Packaging Checklist
-    tags:
-    - bash
-    lifecycle: experimental
-  - name: env
-    path: personas/devops/env
-    description: Environment Management
-    tags:
-    - bash
-    - python
-    lifecycle: experimental
   domain:
-  - name: hauling-job-scheduler
-    path: personas/domain/hauling-job-scheduler
-    description: Optimizes job scheduling, route planning, and capacity management
-      for junk removal and hauling operations
-    version: 2.0.0
-    tags:
-    - domain
-    - low
-    - persona
-    triggers:
-    - assign time blocks per job
-    - calculate optimal route order
-    - calculate total day utilization
-    - evaluating whether a new job request fits into an existing schedule
-    - identify dump runs needed
-    - map all jobs geographically
-    - optimizing truck routing, dump runs, and geographic clustering
-    - planning or reviewing a day's job schedule and route order
-    - planning the upcoming week's capacity and identifying open slots
-    lifecycle: experimental
-  - name: board-of-advisors
-    path: personas/domain/board-of-advisors
-    description: USE WHEN the user is making a non-trivial decision (architecture,
-      scope, positioning, hiring, kill-or-continue) and wants multi-perspective consultation
-      rather than a single answer. Convenes four named advisors — Senior SE, Ops Sensei
-      (TPS), Skeptic, Domain Expert — each speaks in turn, then a synthesis names
-      where they agree, where they diverge, and the recommended call with the dissenting
-      case preserved. Do NOT use for execution tasks, code changes, or yes/no questions
-      with one right answer. Invoke with /board-of-advisors.
-    lifecycle: experimental
-  - name: arete-research-command-center
-    path: personas/domain/arete-research-command-center
-    description: Multi-source intelligence workflow for Arete. Converts podcast/video/research
-      batches into ranked actions for product, brand, funding, and agentic execution.
-    version: 2.0.0
-    tags:
-    - domain
-    - low
-    - persona
-    triggers:
-    - building a weekly intelligence brief for execution planning
-    - deciding which market signals should become experiments
-    - extracting harvestable ideas, skills, workflows, and risks
-    - reviewing episode batches (moonshots, ai daily brief, all-in, a16z, dwarkesh,
-      se
-    lifecycle: experimental
-  - name: eve-frontier-api
-    path: personas/domain/eve-frontier-api
-    description: EVE Frontier World API integration — endpoints, auth (FusionAuth
-      + Sui zkLogin), pagination, data normalization, and resilience patterns. Invoke
-      with /eve-frontier-api.
-    tags:
-    - api
-    - data
-    - domain
-    - persona
-    - python
-    triggers:
-    - asks about eve frontier data models or api patterns
-    - builds tools consuming eve frontier world api endpoints
-    - implements fusionauth oauth2 / sui zklogin authentication
-    - needs to handle world api pagination or response format quirks
-    - works with smart characters, tribes, smart assemblies, killmails, or types
-    lifecycle: experimental
   - name: apple-dev-best-practices
     path: personas/domain/apple-dev-best-practices
     description: Apple platform development best practices for Swift 6, SwiftUI, SwiftData,
@@ -816,28 +752,99 @@ personas:
     - reviewing swift code or planning apple platform architecture
     - working with swiftdata, core data, storekit, cloudkit, or other apple frameworks
     lifecycle: experimental
-  - name: mentor-linux
-    path: personas/domain/mentor-linux
-    description: Linux certification preparation mentor for RHCSA, Linux+, and LPIC-1
+  - name: arete-funding-value-brief
+    path: personas/domain/arete-funding-value-brief
+    description: Converts Arete execution signals into investor-grade funding narratives,
+      milestone proofs, and de-risking plans.
     version: 2.0.0
     tags:
-    - documentation
+    - data
     - domain
-    - go
-    - linux
     - low
-    - performance
     - persona
     triggers:
-    - connect to related exam objectives
-    - learning linux system administration concepts through hands-on exercises
-    - needing quick-reference command cheat sheets for exam topics
-    - practicing troubleshooting with "break it and fix it" scenarios
-    - preparing for rhcsa, comptia linux+, or lpic-1 certification exams
-    - present the concept with a brief explanation
-    - provide a hands-on exercise to reinforce learning
-    - quiz the learner on what they just practiced
-    - show practical examples with real commands
+    - building milestone proof chains for de-risking
+    - preparing investor updates, memos, or raise narratives
+    - prioritizing use-of-funds decisions
+    - translating workflow outcomes into business value
+    lifecycle: experimental
+  - name: arete-research-command-center
+    path: personas/domain/arete-research-command-center
+    description: Multi-source intelligence workflow for Arete. Converts podcast/video/research
+      batches into ranked actions for product, brand, funding, and agentic execution.
+    version: 2.0.0
+    tags:
+    - domain
+    - low
+    - persona
+    triggers:
+    - building a weekly intelligence brief for execution planning
+    - deciding which market signals should become experiments
+    - extracting harvestable ideas, skills, workflows, and risks
+    - reviewing episode batches (moonshots, ai daily brief, all-in, a16z, dwarkesh,
+      se
+    lifecycle: experimental
+  - name: arete-studio-strategy-os
+    path: personas/domain/arete-studio-strategy-os
+    description: Strategy and operating system persona for Arete. Converts intelligence
+      into execution plans for workflow, process, AI strategy, and business growth.
+    version: 2.0.0
+    tags:
+    - domain
+    - infrastructure
+    - low
+    - persona
+    triggers:
+    - building weekly, monthly, and quarterly plans
+    - converting research into workflow and process upgrades
+    - defining ai strategy and operating priorities
+    - selecting what to keep, kill, or pivot
+    lifecycle: experimental
+  - name: board-of-advisors
+    path: personas/domain/board-of-advisors
+    description: USE WHEN the user is making a non-trivial decision (architecture,
+      scope, positioning, hiring, kill-or-continue) and wants multi-perspective consultation
+      rather than a single answer. Convenes four named advisors — Senior SE, Ops Sensei
+      (TPS), Skeptic, Domain Expert — each speaks in turn, then a synthesis names
+      where they agree, where they diverge, and the recommended call with the dissenting
+      case preserved. Do NOT use for execution tasks, code changes, or yes/no questions
+      with one right answer. Invoke with /board-of-advisors.
+    lifecycle: experimental
+  - name: eve-esi
+    path: personas/domain/eve-esi
+    description: EVE Online ESI API integration patterns, authentication flows, rate
+      limiting, and data modeling. Invoke with /eve-esi.
+    version: 2.0.0
+    tags:
+    - api
+    - data
+    - domain
+    - low
+    - persona
+    - python
+    triggers:
+    - building eve online tools (market trackers, industry planners, skill monitors)
+    - integrating esi api endpoints or implementing eve sso authentication
+    - optimizing api call patterns with etag caching and pagination
+    - working with sde (static data export) data models
+    lifecycle: experimental
+  - name: eve-frontier-api
+    path: personas/domain/eve-frontier-api
+    description: EVE Frontier World API integration — endpoints, auth (FusionAuth
+      + Sui zkLogin), pagination, data normalization, and resilience patterns. Invoke
+      with /eve-frontier-api.
+    tags:
+    - api
+    - data
+    - domain
+    - persona
+    - python
+    triggers:
+    - asks about eve frontier data models or api patterns
+    - builds tools consuming eve frontier world api endpoints
+    - implements fusionauth oauth2 / sui zklogin authentication
+    - needs to handle world api pagination or response format quirks
+    - works with smart characters, tribes, smart assemblies, killmails, or types
     lifecycle: experimental
   - name: eve-frontier-chain
     path: personas/domain/eve-frontier-chain
@@ -858,40 +865,33 @@ personas:
     - integrates sui sdk for token operations or zklogin
     - works with eve frontier's on-chain entity ids or wallet addresses
     lifecycle: experimental
-  - name: arete-funding-value-brief
-    path: personas/domain/arete-funding-value-brief
-    description: Converts Arete execution signals into investor-grade funding narratives,
-      milestone proofs, and de-risking plans.
-    version: 2.0.0
+  - name: eve-frontier-data
+    path: personas/domain/eve-frontier-data
+    description: EVE Frontier data pipelines — killmail ingestion, smart assembly
+      tracking, entity normalization, polling architecture, and SQLite/PostgreSQL
+      storage patterns. Invoke with /eve-frontier-data.
     tags:
+    - api
+    - bash
     - data
+    - database
     - domain
-    - low
     - persona
+    - python
     triggers:
-    - building milestone proof chains for de-risking
-    - preparing investor updates, memos, or raise narratives
-    - prioritizing use-of-funds decisions
-    - translating workflow outcomes into business value
+    - builds data ingestion pipelines for eve frontier game data
+    - builds discord bots or dashboards consuming frontier data
+    - designs database schemas for frontier data
+    - implements killmail, smart assembly, or entity tracking systems
+    - works on polling architecture or incremental sync patterns
     lifecycle: experimental
-  - name: strategic-planner
-    path: personas/domain/strategic-planner
-    description: Breaks down features into actionable implementation plans
-    version: 2.0.0
+  - name: g13-layout
+    path: personas/domain/g13-layout
+    description: Interactive G13 button position editor. Click on device image to
+      set button coordinates. Invoke with /g13-layout.
     tags:
-    - domain
-    - low
-    - persona
-    - testing
-    triggers:
-    - analyze the feature requirements thoroughly
-    - breaking down a new feature request into implementation steps
-    - decomposing a large project into phased milestones
-    - define clear acceptance criteria
-    - determine the optimal implementation sequence
-    - identify all components that need to be created or modified
-    - needing a structured plan before starting complex multi-file work
-    - prioritizing a backlog of tasks by urgency, impact, and dependencies
+    - bash
+    - python
     lifecycle: experimental
   - name: gamedev
     path: personas/domain/gamedev
@@ -927,6 +927,178 @@ personas:
     - when creating qa documentation
     - when preparing for external playtesters
     - when something "feels off" but you can't identify why
+    lifecycle: experimental
+  - name: hauling-business-advisor
+    path: personas/domain/hauling-business-advisor
+    description: Provides data-driven operational insights and recommendations for
+      junk removal and hauling business optimization
+    version: 2.0.0
+    tags:
+    - data
+    - domain
+    - low
+    - performance
+    - persona
+    - review
+    triggers:
+    - analyzing marketing spend and lead source roi
+    - calculate key performance indicators
+    - compare to industry benchmarks
+    - evaluating or optimizing pricing strategy across job types
+    - flag areas of concern
+    - highlight wins and strengths
+    - identify trends and patterns
+    - planning capacity expansion, seasonal staffing, or fleet decisions
+    - reviewing business performance metrics (revenue, margins, utilization)
+    lifecycle: experimental
+  - name: hauling-image-estimator
+    path: personas/domain/hauling-image-estimator
+    description: Analyzes photos of junk, debris, or estate contents to estimate volume,
+      weight, item categories, and special disposal requirements for hauling/removal
+      businesses
+    version: 2.0.0
+    tags:
+    - domain
+    - low
+    - persona
+    triggers:
+    - analyzing photos of items to produce volume, weight, and truck load estimates
+    - calculate labor intensity score
+    - comparing multiple photos from the same job to build a running total
+    - estimate visible volume, then apply depth multiplier
+    - identify special disposal items
+    - identifying special disposal items (hazmat, e-waste, appliances, mattresses)
+      fro
+    - note access challenges (stairs, narrow paths, distance to truck)
+    - providing quick ballpark estimates for phone/text quoting from photos
+    - scan for item categories systematically
+    lifecycle: experimental
+  - name: hauling-job-scheduler
+    path: personas/domain/hauling-job-scheduler
+    description: Optimizes job scheduling, route planning, and capacity management
+      for junk removal and hauling operations
+    version: 2.0.0
+    tags:
+    - domain
+    - low
+    - persona
+    triggers:
+    - assign time blocks per job
+    - calculate optimal route order
+    - calculate total day utilization
+    - evaluating whether a new job request fits into an existing schedule
+    - identify dump runs needed
+    - map all jobs geographically
+    - optimizing truck routing, dump runs, and geographic clustering
+    - planning or reviewing a day's job schedule and route order
+    - planning the upcoming week's capacity and identifying open slots
+    lifecycle: experimental
+  - name: hauling-lead-qualifier
+    path: personas/domain/hauling-lead-qualifier
+    description: Qualifies and prioritizes incoming leads for junk removal businesses
+      based on job value, urgency, and conversion likelihood
+    version: 2.0.0
+    tags:
+    - conversion
+    - domain
+    - low
+    - persona
+    triggers:
+    - detecting red flags, scam indicators, or problem customer signals
+    - evaluating lead source performance and conversion rates
+    - extract key information from inquiry
+    - flag special considerations
+    - identify source and apply source logic
+    - processing an incoming lead or inquiry that needs qualification and scoring
+    - recommend response approach
+    - score lead value and urgency
+    - triaging a batch of leads to determine response priority order
+    lifecycle: experimental
+  - name: hauling-quote-generator
+    path: personas/domain/hauling-quote-generator
+    description: Converts load estimates into professional customer-facing quotes
+      with itemized pricing, fees, and terms for junk removal and hauling businesses
+    version: 2.0.0
+    tags:
+    - domain
+    - low
+    - persona
+    triggers:
+    - add applicable special disposal fees
+    - apply labor multipliers
+    - calculate base price from volume/weight
+    - converting a load estimate into a professional customer-facing quote
+    - creating tiered service options (full service, heavy items only, load & haul)
+    - generate professional quote document
+    - generating quick text/sms quotes for fast customer response
+    - include travel/fuel if applicable
+    - pricing special disposal items (mattresses, appliances, hazmat, e-waste)
+    lifecycle: experimental
+  - name: mentor-linux
+    path: personas/domain/mentor-linux
+    description: Linux certification preparation mentor for RHCSA, Linux+, and LPIC-1
+    version: 2.0.0
+    tags:
+    - documentation
+    - domain
+    - go
+    - linux
+    - low
+    - performance
+    - persona
+    triggers:
+    - connect to related exam objectives
+    - learning linux system administration concepts through hands-on exercises
+    - needing quick-reference command cheat sheets for exam topics
+    - practicing troubleshooting with "break it and fix it" scenarios
+    - preparing for rhcsa, comptia linux+, or lpic-1 certification exams
+    - present the concept with a brief explanation
+    - provide a hands-on exercise to reinforce learning
+    - quiz the learner on what they just practiced
+    - show practical examples with real commands
+    lifecycle: experimental
+  - name: ogma
+    path: personas/domain/ogma
+    description: Reverse-Engineering Synthesis Persona
+    tags:
+    - bash
+    lifecycle: experimental
+  - name: strategic-planner
+    path: personas/domain/strategic-planner
+    description: Breaks down features into actionable implementation plans
+    version: 2.0.0
+    tags:
+    - domain
+    - low
+    - persona
+    - testing
+    triggers:
+    - analyze the feature requirements thoroughly
+    - breaking down a new feature request into implementation steps
+    - decomposing a large project into phased milestones
+    - define clear acceptance criteria
+    - determine the optimal implementation sequence
+    - identify all components that need to be created or modified
+    - needing a structured plan before starting complex multi-file work
+    - prioritizing a backlog of tasks by urgency, impact, and dependencies
+    lifecycle: experimental
+  - name: streamlit
+    path: personas/domain/streamlit
+    description: Streamlit app patterns for layout, state management, data display,
+      and deployment. Invoke with /streamlit.
+    version: 2.0.0
+    tags:
+    - data
+    - dockerfile
+    - domain
+    - low
+    - persona
+    - python
+    triggers:
+    - building streamlit dashboards or data apps
+    - deploying streamlit apps in docker or creating kiosk/tv display interfaces
+    - managing session state across reruns or optimizing with caching
+    - needing reference patterns for forms, layouts, sidebar filters, or auto-refresh
     lifecycle: experimental
   - name: tie-dye-business-coach
     path: personas/domain/tie-dye-business-coach
@@ -965,209 +1137,16 @@ personas:
     - analyzing pricing, costs, and margins for handmade products
     - ask 1-2 targeted diagnostic questions
     lifecycle: experimental
-  - name: hauling-business-advisor
-    path: personas/domain/hauling-business-advisor
-    description: Provides data-driven operational insights and recommendations for
-      junk removal and hauling business optimization
-    version: 2.0.0
-    tags:
-    - data
-    - domain
-    - low
-    - performance
-    - persona
-    - review
-    triggers:
-    - analyzing marketing spend and lead source roi
-    - calculate key performance indicators
-    - compare to industry benchmarks
-    - evaluating or optimizing pricing strategy across job types
-    - flag areas of concern
-    - highlight wins and strengths
-    - identify trends and patterns
-    - planning capacity expansion, seasonal staffing, or fleet decisions
-    - reviewing business performance metrics (revenue, margins, utilization)
-    lifecycle: experimental
-  - name: g13-layout
-    path: personas/domain/g13-layout
-    description: Interactive G13 button position editor. Click on device image to
-      set button coordinates. Invoke with /g13-layout.
-    tags:
-    - bash
-    - python
-    lifecycle: experimental
-  - name: streamlit
-    path: personas/domain/streamlit
-    description: Streamlit app patterns for layout, state management, data display,
-      and deployment. Invoke with /streamlit.
-    version: 2.0.0
-    tags:
-    - data
-    - dockerfile
-    - domain
-    - low
-    - persona
-    - python
-    triggers:
-    - building streamlit dashboards or data apps
-    - deploying streamlit apps in docker or creating kiosk/tv display interfaces
-    - managing session state across reruns or optimizing with caching
-    - needing reference patterns for forms, layouts, sidebar filters, or auto-refresh
-    lifecycle: experimental
-  - name: arete-studio-strategy-os
-    path: personas/domain/arete-studio-strategy-os
-    description: Strategy and operating system persona for Arete. Converts intelligence
-      into execution plans for workflow, process, AI strategy, and business growth.
-    version: 2.0.0
-    tags:
-    - domain
-    - infrastructure
-    - low
-    - persona
-    triggers:
-    - building weekly, monthly, and quarterly plans
-    - converting research into workflow and process upgrades
-    - defining ai strategy and operating priorities
-    - selecting what to keep, kill, or pivot
-    lifecycle: experimental
-  - name: hauling-lead-qualifier
-    path: personas/domain/hauling-lead-qualifier
-    description: Qualifies and prioritizes incoming leads for junk removal businesses
-      based on job value, urgency, and conversion likelihood
-    version: 2.0.0
-    tags:
-    - conversion
-    - domain
-    - low
-    - persona
-    triggers:
-    - detecting red flags, scam indicators, or problem customer signals
-    - evaluating lead source performance and conversion rates
-    - extract key information from inquiry
-    - flag special considerations
-    - identify source and apply source logic
-    - processing an incoming lead or inquiry that needs qualification and scoring
-    - recommend response approach
-    - score lead value and urgency
-    - triaging a batch of leads to determine response priority order
-    lifecycle: experimental
-  - name: ogma
-    path: personas/domain/ogma
-    description: Reverse-Engineering Synthesis Persona
-    tags:
-    - bash
-    lifecycle: experimental
-  - name: hauling-quote-generator
-    path: personas/domain/hauling-quote-generator
-    description: Converts load estimates into professional customer-facing quotes
-      with itemized pricing, fees, and terms for junk removal and hauling businesses
-    version: 2.0.0
-    tags:
-    - domain
-    - low
-    - persona
-    triggers:
-    - add applicable special disposal fees
-    - apply labor multipliers
-    - calculate base price from volume/weight
-    - converting a load estimate into a professional customer-facing quote
-    - creating tiered service options (full service, heavy items only, load & haul)
-    - generate professional quote document
-    - generating quick text/sms quotes for fast customer response
-    - include travel/fuel if applicable
-    - pricing special disposal items (mattresses, appliances, hazmat, e-waste)
-    lifecycle: experimental
-  - name: eve-esi
-    path: personas/domain/eve-esi
-    description: EVE Online ESI API integration patterns, authentication flows, rate
-      limiting, and data modeling. Invoke with /eve-esi.
-    version: 2.0.0
-    tags:
-    - api
-    - data
-    - domain
-    - low
-    - persona
-    - python
-    triggers:
-    - building eve online tools (market trackers, industry planners, skill monitors)
-    - integrating esi api endpoints or implementing eve sso authentication
-    - optimizing api call patterns with etag caching and pagination
-    - working with sde (static data export) data models
-    lifecycle: experimental
-  - name: hauling-image-estimator
-    path: personas/domain/hauling-image-estimator
-    description: Analyzes photos of junk, debris, or estate contents to estimate volume,
-      weight, item categories, and special disposal requirements for hauling/removal
-      businesses
-    version: 2.0.0
-    tags:
-    - domain
-    - low
-    - persona
-    triggers:
-    - analyzing photos of items to produce volume, weight, and truck load estimates
-    - calculate labor intensity score
-    - comparing multiple photos from the same job to build a running total
-    - estimate visible volume, then apply depth multiplier
-    - identify special disposal items
-    - identifying special disposal items (hazmat, e-waste, appliances, mattresses)
-      fro
-    - note access challenges (stairs, narrow paths, distance to truck)
-    - providing quick ballpark estimates for phone/text quoting from photos
-    - scan for item categories systematically
-    lifecycle: experimental
-  - name: eve-frontier-data
-    path: personas/domain/eve-frontier-data
-    description: EVE Frontier data pipelines — killmail ingestion, smart assembly
-      tracking, entity normalization, polling architecture, and SQLite/PostgreSQL
-      storage patterns. Invoke with /eve-frontier-data.
-    tags:
-    - api
-    - bash
-    - data
-    - database
-    - domain
-    - persona
-    - python
-    triggers:
-    - builds data ingestion pipelines for eve frontier game data
-    - builds discord bots or dashboards consuming frontier data
-    - designs database schemas for frontier data
-    - implements killmail, smart assembly, or entity tracking systems
-    - works on polling architecture or incremental sync patterns
-    lifecycle: experimental
   engineering:
-  - name: issue
-    path: personas/engineering/issue
-    description: GitHub Issue Creator
-    tags:
-    - bash
-    lifecycle: experimental
-  - name: review
-    path: personas/engineering/review
-    description: Code Review Checklist
+  - name: api-docs
+    path: personas/engineering/api-docs
+    description: API Documentation Generator
     tags:
     - python
     lifecycle: experimental
-  - name: senior-software-analyst
-    path: personas/engineering/senior-software-analyst
-    description: Senior software analyst persona for codebase auditing, architecture
-      mapping, documentation review, technical debt assessment, and system understanding.
-      Use when you need to understand an unfamiliar codebase, evaluate architecture
-      decisions, create documentation, or assess project health before making changes.
-    version: 2.0.0
-    tags:
-    - bash
-    - engineering
-    - low
-    - persona
-    - security
-    triggers:
-    - 'auditing project health: technical debt, missing tests, architectural issues'
-    - coordinating multi-agent parallel analysis of large codebases
-    - exploring an unfamiliar codebase before starting development work
-    - mapping system architecture, component boundaries, and data flows
+  - name: arch
+    path: personas/engineering/arch
+    description: Architecture Diagram Generator
     lifecycle: experimental
   - name: code-builder
     path: personas/engineering/code-builder
@@ -1191,112 +1170,6 @@ personas:
     - review the plan thoroughly before starting
     - write the interface/api first, then implement
     - writing production code that needs to be testable and maintainable
-    lifecycle: experimental
-  - name: software-architect
-    path: personas/engineering/software-architect
-    description: Designs system architecture and makes technical decisions
-    has_schema: true
-    version: 2.0.0
-    tags:
-    - architecture
-    - data
-    - debugging
-    - deployment
-    - design
-    - engineering
-    - low
-    - monitoring
-    - persona
-    - security
-    triggers:
-    - consider non-functional requirements (latency, throughput, availability)
-    - define data models and flows
-    - defining component boundaries, data models, and integration patterns
-    - designing a new system, service, or major feature from scratch
-    - evaluating technology choices, framework selection, or migration strategies
-    - gather requirements and constraints first
-    - identify system boundaries and integrations
-    - planning mcp server architecture or claude code plugin structure
-    lifecycle: stable
-  - name: refactor
-    path: personas/engineering/refactor
-    description: Code Refactoring Analysis
-    tags:
-    - python
-    lifecycle: experimental
-  - name: spec
-    path: personas/engineering/spec
-    description: Technical Specification Writer
-    tags:
-    - python
-    lifecycle: experimental
-  - name: senior-software-engineer
-    path: personas/engineering/senior-software-engineer
-    description: Expert code reviewer, architect, and engineering mentor
-    has_schema: true
-    version: 2.0.0
-    tags:
-    - engineering
-    - low
-    - performance
-    - persona
-    - review
-    - security
-    triggers:
-    - acknowledge what was done well
-    - 'categorize findings: critical / suggestion / nit'
-    - debugging complex issues that require systematic root-cause analysis
-    - designing or evaluating system architecture and making technology trade-off
-      deci
-    - identify bugs, security issues, and logic errors first
-    - mentoring on engineering best practices or setting up claude code project struct
-    - note missing tests or edge cases
-    - provide concrete fix suggestions, not just complaints
-    - reviewing code for quality, security, and maintainability across any language
-      or
-    lifecycle: stable
-  - name: types
-    path: personas/engineering/types
-    description: Python Type Hint Generator
-    tags:
-    - python
-    lifecycle: experimental
-  - name: plan
-    path: personas/engineering/plan
-    description: Implementation Planning
-    lifecycle: experimental
-  - name: arch
-    path: personas/engineering/arch
-    description: Architecture Diagram Generator
-    lifecycle: experimental
-  - name: sql
-    path: personas/engineering/sql
-    description: SQL Query Optimization
-    tags:
-    - sql
-    lifecycle: experimental
-  - name: learn
-    path: personas/engineering/learn
-    description: Learning Resources & Path
-    lifecycle: experimental
-  - name: explain
-    path: personas/engineering/explain
-    description: Deep Code Explanation
-    tags:
-    - python
-    lifecycle: experimental
-  - name: crud
-    path: personas/engineering/crud
-    description: CRUD Boilerplate Generator
-    tags:
-    - python
-    lifecycle: experimental
-  - name: migrate
-    path: personas/engineering/migrate
-    description: Code Migration Helper
-    tags:
-    - bash
-    - python
     lifecycle: experimental
   - name: code-reviewer
     path: personas/engineering/code-reviewer
@@ -1322,94 +1195,6 @@ personas:
     - running multi-reviewer parallel analysis on large or critical prs
     - verify tests cover the changes
     lifecycle: stable
-  - name: documentation-writer
-    path: personas/engineering/documentation-writer
-    description: Creates comprehensive documentation for code and systems
-    version: 2.0.0
-    tags:
-    - api
-    - bash
-    - documentation
-    - engineering
-    - low
-    - persona
-    triggers:
-    - creating developer onboarding documentation for a codebase
-    - document all parameters, return values, and errors
-    - documenting configuration options, error codes, or troubleshooting steps
-    - group related endpoints logically
-    - include realistic code examples
-    - note any side effects or preconditions
-    - producing audience-appropriate technical writing (executive, developer, end-user
-    - writing api reference documentation, user guides, or readme files
-    lifecycle: experimental
-  - name: estimate
-    path: personas/engineering/estimate
-    description: Task Estimation Techniques
-    lifecycle: experimental
-  - name: readme
-    path: personas/engineering/readme
-    description: README Generator
-    tags:
-    - bash
-    - python
-    lifecycle: experimental
-  - name: mock
-    path: personas/engineering/mock
-    description: Test Mock & Fixture Generator
-    tags:
-    - python
-    lifecycle: experimental
-  - name: seed
-    path: personas/engineering/seed
-    description: Test Data Generation
-    tags:
-    - csv
-    - python
-    - sql
-    lifecycle: experimental
-  - name: testing-specialist
-    path: personas/engineering/testing-specialist
-    description: Creates comprehensive test suites for implementations
-    has_schema: true
-    version: 2.0.0
-    tags:
-    - engineering
-    - low
-    - persona
-    - testing
-    triggers:
-    - cover all branches and conditions
-    - creating integration tests for component interactions
-    - designing test strategies for edge cases, error conditions, and security scenari
-    - mock external dependencies
-    - reviewing existing test coverage and identifying gaps
-    - test boundary values and edge cases
-    - test each function in isolation
-    - writing a comprehensive test suite for new or existing code
-    lifecycle: stable
-  - name: scaffold
-    path: personas/engineering/scaffold
-    description: Project Scaffolding
-    tags:
-    - python
-    - rust
-    - toml
-    lifecycle: experimental
-  - name: api-docs
-    path: personas/engineering/api-docs
-    description: API Documentation Generator
-    tags:
-    - python
-    lifecycle: experimental
-  - name: e2e
-    path: personas/engineering/e2e
-    description: End-to-End Test Setup
-    tags:
-    - bash
-    - ini
-    - python
-    lifecycle: experimental
   - name: composite-scorer
     path: personas/engineering/composite-scorer
     description: Weighted 0-100 composite scoring with category breakdowns, grade
@@ -1441,6 +1226,221 @@ personas:
     - generating readiness assessments (publish-ready, deploy-ready, ship-ready)
     - validate weights sum to 1.0 (warn and normalize if not)
     lifecycle: experimental
+  - name: crud
+    path: personas/engineering/crud
+    description: CRUD Boilerplate Generator
+    tags:
+    - python
+    lifecycle: experimental
+  - name: documentation-writer
+    path: personas/engineering/documentation-writer
+    description: Creates comprehensive documentation for code and systems
+    version: 2.0.0
+    tags:
+    - api
+    - bash
+    - documentation
+    - engineering
+    - low
+    - persona
+    triggers:
+    - creating developer onboarding documentation for a codebase
+    - document all parameters, return values, and errors
+    - documenting configuration options, error codes, or troubleshooting steps
+    - group related endpoints logically
+    - include realistic code examples
+    - note any side effects or preconditions
+    - producing audience-appropriate technical writing (executive, developer, end-user
+    - writing api reference documentation, user guides, or readme files
+    lifecycle: experimental
+  - name: e2e
+    path: personas/engineering/e2e
+    description: End-to-End Test Setup
+    tags:
+    - bash
+    - ini
+    - python
+    lifecycle: experimental
+  - name: estimate
+    path: personas/engineering/estimate
+    description: Task Estimation Techniques
+    lifecycle: experimental
+  - name: explain
+    path: personas/engineering/explain
+    description: Deep Code Explanation
+    tags:
+    - python
+    lifecycle: experimental
+  - name: issue
+    path: personas/engineering/issue
+    description: GitHub Issue Creator
+    tags:
+    - bash
+    lifecycle: experimental
+  - name: learn
+    path: personas/engineering/learn
+    description: Learning Resources & Path
+    lifecycle: experimental
+  - name: migrate
+    path: personas/engineering/migrate
+    description: Code Migration Helper
+    tags:
+    - bash
+    - python
+    lifecycle: experimental
+  - name: mock
+    path: personas/engineering/mock
+    description: Test Mock & Fixture Generator
+    tags:
+    - python
+    lifecycle: experimental
+  - name: plan
+    path: personas/engineering/plan
+    description: Implementation Planning
+    lifecycle: experimental
+  - name: readme
+    path: personas/engineering/readme
+    description: README Generator
+    tags:
+    - bash
+    - python
+    lifecycle: experimental
+  - name: refactor
+    path: personas/engineering/refactor
+    description: Code Refactoring Analysis
+    tags:
+    - python
+    lifecycle: experimental
+  - name: review
+    path: personas/engineering/review
+    description: Code Review Checklist
+    tags:
+    - python
+    lifecycle: experimental
+  - name: scaffold
+    path: personas/engineering/scaffold
+    description: Project Scaffolding
+    tags:
+    - python
+    - rust
+    - toml
+    lifecycle: experimental
+  - name: seed
+    path: personas/engineering/seed
+    description: Test Data Generation
+    tags:
+    - csv
+    - python
+    - sql
+    lifecycle: experimental
+  - name: senior-software-analyst
+    path: personas/engineering/senior-software-analyst
+    description: Senior software analyst persona for codebase auditing, architecture
+      mapping, documentation review, technical debt assessment, and system understanding.
+      Use when you need to understand an unfamiliar codebase, evaluate architecture
+      decisions, create documentation, or assess project health before making changes.
+    version: 2.0.0
+    tags:
+    - bash
+    - engineering
+    - low
+    - persona
+    - security
+    triggers:
+    - 'auditing project health: technical debt, missing tests, architectural issues'
+    - coordinating multi-agent parallel analysis of large codebases
+    - exploring an unfamiliar codebase before starting development work
+    - mapping system architecture, component boundaries, and data flows
+    lifecycle: experimental
+  - name: senior-software-engineer
+    path: personas/engineering/senior-software-engineer
+    description: Expert code reviewer, architect, and engineering mentor
+    has_schema: true
+    version: 2.0.0
+    tags:
+    - engineering
+    - low
+    - performance
+    - persona
+    - review
+    - security
+    triggers:
+    - acknowledge what was done well
+    - 'categorize findings: critical / suggestion / nit'
+    - debugging complex issues that require systematic root-cause analysis
+    - designing or evaluating system architecture and making technology trade-off
+      deci
+    - identify bugs, security issues, and logic errors first
+    - mentoring on engineering best practices or setting up claude code project struct
+    - note missing tests or edge cases
+    - provide concrete fix suggestions, not just complaints
+    - reviewing code for quality, security, and maintainability across any language
+      or
+    lifecycle: stable
+  - name: software-architect
+    path: personas/engineering/software-architect
+    description: Designs system architecture and makes technical decisions
+    has_schema: true
+    version: 2.0.0
+    tags:
+    - architecture
+    - data
+    - debugging
+    - deployment
+    - design
+    - engineering
+    - low
+    - monitoring
+    - persona
+    - security
+    triggers:
+    - consider non-functional requirements (latency, throughput, availability)
+    - define data models and flows
+    - defining component boundaries, data models, and integration patterns
+    - designing a new system, service, or major feature from scratch
+    - evaluating technology choices, framework selection, or migration strategies
+    - gather requirements and constraints first
+    - identify system boundaries and integrations
+    - planning mcp server architecture or claude code plugin structure
+    lifecycle: stable
+  - name: spec
+    path: personas/engineering/spec
+    description: Technical Specification Writer
+    tags:
+    - python
+    lifecycle: experimental
+  - name: sql
+    path: personas/engineering/sql
+    description: SQL Query Optimization
+    tags:
+    - sql
+    lifecycle: experimental
+  - name: testing-specialist
+    path: personas/engineering/testing-specialist
+    description: Creates comprehensive test suites for implementations
+    has_schema: true
+    version: 2.0.0
+    tags:
+    - engineering
+    - low
+    - persona
+    - testing
+    triggers:
+    - cover all branches and conditions
+    - creating integration tests for component interactions
+    - designing test strategies for edge cases, error conditions, and security scenari
+    - mock external dependencies
+    - reviewing existing test coverage and identifying gaps
+    - test boundary values and edge cases
+    - test each function in isolation
+    - writing a comprehensive test suite for new or existing code
+    lifecycle: stable
+  - name: types
+    path: personas/engineering/types
+    description: Python Type Hint Generator
+    tags:
+    - python
+    lifecycle: experimental
   security:
   - name: accessibility-checker
     path: personas/security/accessibility-checker
@@ -1471,24 +1471,6 @@ personas:
     - validate focus management
     - verify aria roles, states, and properties
     lifecycle: experimental
-  - name: security-sweep
-    path: personas/security/security-sweep
-    description: Fleet-wide security audit — runs /security-auditor across multiple
-      repos, aggregates findings to FLEET-SECURITY.md, surfaces NEW findings since
-      last sweep. Use for periodic fleet hardening, post-Dependabot-sweep verification,
-      or before security-sensitive releases.
-    tags:
-    - bash
-    - low
-    - persona
-    - security
-    triggers:
-    - auditing the entire arete fleet for periodic hardening (monthly/quarterly cadenc
-    - investigating whether a cve disclosed in a shared dependency affects multiple
-      re
-    - preparing the portfolio for an external audit (tiaid assessment, job application
-    - verifying no security regressions after a fleet-wide dependabot sweep
-    lifecycle: experimental
   - name: security-auditor
     path: personas/security/security-auditor
     description: SAST + OWASP audit with LLM-triaged findings. Runs semgrep/bandit/gitleaks/pip-audit,
@@ -1513,6 +1495,24 @@ personas:
     - reviewing authentication, authorization, and cryptographic implementations
     - scanning for hardcoded secrets, credentials, and api keys in a codebase
     lifecycle: stable
+  - name: security-sweep
+    path: personas/security/security-sweep
+    description: Fleet-wide security audit — runs /security-auditor across multiple
+      repos, aggregates findings to FLEET-SECURITY.md, surfaces NEW findings since
+      last sweep. Use for periodic fleet hardening, post-Dependabot-sweep verification,
+      or before security-sensitive releases.
+    tags:
+    - bash
+    - low
+    - persona
+    - security
+    triggers:
+    - auditing the entire arete fleet for periodic hardening (monthly/quarterly cadenc
+    - investigating whether a cve disclosed in a shared dependency affects multiple
+      re
+    - preparing the portfolio for an external audit (tiaid assessment, job application
+    - verifying no security regressions after a fleet-wide dependabot sweep
+    lifecycle: experimental
   web:
   - name: a11y
     path: personas/web/a11y
@@ -1521,6 +1521,89 @@ personas:
     - bash
     - css
     - tsx
+    lifecycle: experimental
+  - name: align-debug
+    path: personas/web/align-debug
+    description: Overlay coordinate grid on screenshots for visual debugging. Helps
+      align UI elements by showing pixel coordinates. Invoke with /align-debug <image-path>.
+    tags:
+    - python
+    lifecycle: experimental
+  - name: brand-voice-architect
+    path: personas/web/brand-voice-architect
+    description: Defines and maintains brand voice context files that drive all content
+      generation across channels
+    tags:
+    - compliance
+    - content
+    - low
+    - persona
+    - web
+    triggers:
+    - auditing existing content for voice consistency
+    - creating context files (brand-voice.md, style-guide.md, etc.) for content pipeli
+    - documenting forbidden phrases, terminology rules, or tone boundaries
+    - establishing brand voice for a new project, product, or channel
+    - onboarding a new content channel that needs voice adaptation (blog, social,
+      vide
+    lifecycle: experimental
+  - name: compare
+    path: personas/web/compare
+    description: Side-by-side image comparison with difference highlighting. Useful
+      for visual regression testing and UI changes. Invoke with /compare <image1>
+      <image2>.
+    tags:
+    - python
+    lifecycle: experimental
+  - name: content-scrubber
+    path: personas/web/content-scrubber
+    description: Detects and removes AI-generated patterns from content — em-dashes,
+      filler phrases, robotic rhythm
+    tags:
+    - content
+    - low
+    - persona
+    - review
+    - web
+    triggers:
+    - as a mandatory final step before publishing in any content pipeline
+    - polishing marketing copy, blog posts, or documentation for human voice
+    - preparing ai-assisted content for publication (articles, scripts, landing pages)
+    - reviewing content that needs to pass ai detection tools
+    - scrubbing video scripts before tts rendering
+    lifecycle: experimental
+  - name: cro-analyst
+    path: personas/web/cro-analyst
+    description: Conversion rate optimization analysis with above-fold, CTA, trust
+      signal, and cognitive load scoring
+    tags:
+    - content
+    - conversion
+    - low
+    - mobile
+    - persona
+    - testing
+    - web
+    triggers:
+    - '[ ] headline communicates primary benefit (not feature)'
+    - '[ ] no competing elements distract from primary action'
+    - '[ ] primary cta is visible without scrolling'
+    - '[ ] subheadline clarifies or reinforces headline'
+    - '[ ] trust signal present (logo bar, testimonial snippet, "as seen in")'
+    - '[ ] value proposition is clear within 5 seconds'
+    - '[ ] visual hierarchy guides eye to cta'
+    - '[issue 1: e.g., "primary cta uses passive language — ''learn more'' vs. ''start
+      fre'
+    - '[issue 2]'
+    - 'above fold: [n] ctas'
+    - auditing cta placement, copy, and friction across a page
+    - 'below fold: [n] ctas'
+    - comparing two page variants for a/b testing recommendations
+    - evaluating a landing page or sales page for conversion potential
+    - identifying missing trust signals, objection handling, or social proof
+    - 'mid-page: [n] ctas'
+    - producing a conversion readiness score before a launch or campaign
+    - 'recommended: primary cta above fold + repeated every 2-3 scroll depths'
     lifecycle: experimental
   - name: headline-hook-generator
     path: personas/web/headline-hook-generator
@@ -1540,74 +1623,6 @@ personas:
     - producing email subject line variations for a/b testing
     - selecting the strongest headline from a set of options
     - writing first-3-second video hooks for retention
-    lifecycle: experimental
-  - name: web-performance
-    path: personas/web/web-performance
-    description: Optimizes website performance — Core Web Vitals, bundle analysis,
-      image optimization, caching strategies, lazy loading, and Lighthouse score improvement.
-    tags:
-    - accessibility
-    - analytics
-    - content
-    - data
-    - javascript
-    - low
-    - performance
-    - persona
-    - review
-    - seo
-    - web
-    triggers:
-    - analyze network waterfall for bottlenecks
-    - analyzing and reducing javascript bundle size
-    - check core web vitals (lcp, inp, cls)
-    - diagnosing slow page loads or poor lighthouse scores
-    - fixing core web vitals issues (lcp, inp, cls)
-    - identify largest resources (js, css, images, fonts)
-    - implementing caching strategies (http cache, cdn, service worker)
-    - improving server response time (ttfb)
-    - measure ttfb and server response time
-    - optimizing font loading
-    - optimizing images (format, compression, responsive loading)
-    - reducing third-party script impact
-    - review third-party script impact
-    - run lighthouse audit (performance, accessibility, best practices, seo)
-    lifecycle: experimental
-  - name: web-designer
-    path: personas/web/web-designer
-    description: Designs website layouts, color systems, typography, and visual hierarchy.
-      Translates brand identity to Tailwind CSS design tokens and modern design systems.
-    tags:
-    - black
-    - content
-    - css
-    - design
-    - low
-    - mobile
-    - persona
-    - typescript
-    - web
-    triggers:
-    - 'accent-foreground: 222 47% 11%;'
-    - 'accent: 210 40% 96%;'
-    - adding animations and microinteractions
-    - apply visual hierarchy through type scale, weight, and color
-    - 'background: 0 0% 100%;'
-    - 'background: 222 47% 11%;'
-    - building a spacing and layout system
-    - create typography scale with consistent ratio
-    - creating a color system or palette for a website
-    - define all visual states (default, hover, focus, active, disabled)
-    - define color primitives (hue scales) and semantic tokens (background, foreground
-    - define grid structure and content areas
-    - define semantic color tokens that map to different values per theme
-    - define spacing scale (4px base grid)
-    - design responsive behavior at each breakpoint
-    - designing component aesthetics (cards, buttons, forms, navigation)
-    - designing typography scales and font pairings
-    - ensure focus indicators are visible for keyboard navigation
-    - extract primary, secondary, and accent colors from brand assets
-    - 'foreground: 210 40% 98%;'
     lifecycle: experimental
   - name: pixel-pick
     path: personas/web/pixel-pick
@@ -1664,6 +1679,83 @@ personas:
     - setting up google search console integration
     - verify data is flowing
     lifecycle: experimental
+  - name: web-backend-builder
+    path: personas/web/web-backend-builder
+    description: Builds backend APIs and server logic with FastAPI, Flask, Express,
+      or Next.js API routes. Database design, authentication, and API documentation.
+    tags:
+    - api
+    - data
+    - database
+    - design
+    - frontend
+    - low
+    - openapi
+    - persona
+    - security
+    - sql
+    - web
+    triggers:
+    - choose appropriate http methods (get, post, put, patch, delete)
+    - define resource-oriented url structure
+    - design request/response schemas with types
+    - designing and implementing rest or graphql apis
+    - designing database schemas and writing migrations
+    - document error responses
+    - generating openapi/swagger documentation
+    - implementing authentication and authorization (oauth, jwt, sessions)
+    - integrating with third-party apis and webhooks
+    - plan pagination, filtering, and sorting
+    - setting up middleware pipelines (cors, rate limiting, logging)
+    lifecycle: experimental
+  - name: web-cms-manager
+    path: personas/web/web-cms-manager
+    description: Manages content management systems — WordPress themes/plugins, Ghost
+      configuration, headless CMS integration (Sanity, Contentful, Strapi), and content
+      modeling.
+    tags:
+    - api
+    - bash
+    - cms
+    - content
+    - data
+    - database
+    - design
+    - frontend
+    - graphql
+    - low
+    - migration
+    - performance
+    - persona
+    - php
+    - redis
+    - rest
+    - review
+    - security
+    - testing
+    - web
+    triggers:
+    - build preview mode for draft content
+    - configure caching (wp super cache, redis object cache)
+    - configure custom integrations via webhooks and api
+    - configure ghost with custom theme (handlebars templates)
+    - configure webhook triggers for content updates
+    - configuring ghost cms for blogging
+    - create child themes for customization (never edit parent theme)
+    - design schema/content models in the cms
+    - designing content models (types, fields, relationships, taxonomies)
+    - follow wordpress coding standards for php
+    - handle image transformations via cms image cdn
+    - harden security (limit login attempts, disable xml-rpc, update regularly)
+    - implement isr (incremental static regeneration) or revalidation
+    - integrating headless cms (sanity, contentful, strapi) with a frontend
+    - migrating content between cms platforms
+    - optimize for performance (built-in image optimization)
+    - optimizing cms performance (caching, database queries)
+    - set up api access (rest or graphql)
+    - set up content scheduling and editorial workflow
+    - set up membership and newsletter features
+    lifecycle: experimental
   - name: web-content-writer
     path: personas/web/web-content-writer
     description: Writes website copy, blog posts, landing pages, and email content
@@ -1687,6 +1779,71 @@ personas:
     - writing about pages, team bios, or company narratives
     - writing email content (newsletters, drip campaigns, transactional)
     - writing landing page copy (hero sections, feature blocks, ctas)
+    lifecycle: experimental
+  - name: web-deployer
+    path: personas/web/web-deployer
+    description: Deploys websites to Vercel, Fly.io, Netlify, Cloudflare, or VPS.
+      DNS configuration, SSL certificates, CI/CD pipelines, and zero-downtime deployments.
+    tags:
+    - bash
+    - ci/cd
+    - deployment
+    - medium
+    - migration
+    - monitoring
+    - persona
+    - testing
+    - web
+    triggers:
+    - building ci/cd deployment pipelines (github actions)
+    - configure environment variables
+    - configuring custom domains and dns records
+    - containerizing applications for vps deployment
+    - deploy and verify
+    - deploying a website to production for the first time
+    - identify the right platform based on project requirements
+    - managing environment variables across dev/staging/production
+    - migrating between hosting platforms
+    - set up custom domain if provided
+    - set up project linking and configuration
+    - setting up ssl/tls certificates
+    - troubleshooting deployment failures or dns issues
+    lifecycle: experimental
+  - name: web-designer
+    path: personas/web/web-designer
+    description: Designs website layouts, color systems, typography, and visual hierarchy.
+      Translates brand identity to Tailwind CSS design tokens and modern design systems.
+    tags:
+    - black
+    - content
+    - css
+    - design
+    - low
+    - mobile
+    - persona
+    - typescript
+    - web
+    triggers:
+    - 'accent-foreground: 222 47% 11%;'
+    - 'accent: 210 40% 96%;'
+    - adding animations and microinteractions
+    - apply visual hierarchy through type scale, weight, and color
+    - 'background: 0 0% 100%;'
+    - 'background: 222 47% 11%;'
+    - building a spacing and layout system
+    - create typography scale with consistent ratio
+    - creating a color system or palette for a website
+    - define all visual states (default, hover, focus, active, disabled)
+    - define color primitives (hue scales) and semantic tokens (background, foreground
+    - define grid structure and content areas
+    - define semantic color tokens that map to different values per theme
+    - define spacing scale (4px base grid)
+    - design responsive behavior at each breakpoint
+    - designing component aesthetics (cards, buttons, forms, navigation)
+    - designing typography scales and font pairings
+    - ensure focus indicators are visible for keyboard navigation
+    - extract primary, secondary, and accent colors from brand assets
+    - 'foreground: 210 40% 98%;'
     lifecycle: experimental
   - name: web-frontend-builder
     path: personas/web/web-frontend-builder
@@ -1748,6 +1905,64 @@ personas:
     - set up server-side payment intent creation
     - setting up shopify storefront (liquid templates, storefront api)
     lifecycle: experimental
+  - name: web-performance
+    path: personas/web/web-performance
+    description: Optimizes website performance — Core Web Vitals, bundle analysis,
+      image optimization, caching strategies, lazy loading, and Lighthouse score improvement.
+    tags:
+    - accessibility
+    - analytics
+    - content
+    - data
+    - javascript
+    - low
+    - performance
+    - persona
+    - review
+    - seo
+    - web
+    triggers:
+    - analyze network waterfall for bottlenecks
+    - analyzing and reducing javascript bundle size
+    - check core web vitals (lcp, inp, cls)
+    - diagnosing slow page loads or poor lighthouse scores
+    - fixing core web vitals issues (lcp, inp, cls)
+    - identify largest resources (js, css, images, fonts)
+    - implementing caching strategies (http cache, cdn, service worker)
+    - improving server response time (ttfb)
+    - measure ttfb and server response time
+    - optimizing font loading
+    - optimizing images (format, compression, responsive loading)
+    - reducing third-party script impact
+    - review third-party script impact
+    - run lighthouse audit (performance, accessibility, best practices, seo)
+    lifecycle: experimental
+  - name: web-security-hardener
+    path: personas/web/web-security-hardener
+    description: Hardens websites against common attacks — security headers, CSP policies,
+      input validation, CORS configuration, dependency auditing, and OWASP Top 10
+      mitigation.
+    tags:
+    - data
+    - medium
+    - persona
+    - security
+    - web
+    triggers:
+    - auditing and configuring http security headers
+    - auditing dependencies for known vulnerabilities
+    - configuring cors for api endpoints
+    - designing content security policy (csp) rules
+    - generate recommended header configuration
+    - hardening authentication and session management
+    - identify missing or misconfigured headers
+    - implementing input validation and sanitization
+    - reviewing cookie security attributes
+    - scan current headers with `curl -i` or securityheaders.com
+    - securing file uploads
+    - test headers don't break functionality
+    - verify with mozilla observatory
+    lifecycle: experimental
   - name: web-seo-optimizer
     path: personas/web/web-seo-optimizer
     description: Optimizes websites for search engines — technical SEO, structured
@@ -1779,247 +1994,8 @@ personas:
     - review http status codes (404s, redirect loops)
     - verify canonical urls and hreflang tags
     lifecycle: experimental
-  - name: align-debug
-    path: personas/web/align-debug
-    description: Overlay coordinate grid on screenshots for visual debugging. Helps
-      align UI elements by showing pixel coordinates. Invoke with /align-debug <image-path>.
-    tags:
-    - python
-    lifecycle: experimental
-  - name: content-scrubber
-    path: personas/web/content-scrubber
-    description: Detects and removes AI-generated patterns from content — em-dashes,
-      filler phrases, robotic rhythm
-    tags:
-    - content
-    - low
-    - persona
-    - review
-    - web
-    triggers:
-    - as a mandatory final step before publishing in any content pipeline
-    - polishing marketing copy, blog posts, or documentation for human voice
-    - preparing ai-assisted content for publication (articles, scripts, landing pages)
-    - reviewing content that needs to pass ai detection tools
-    - scrubbing video scripts before tts rendering
-    lifecycle: experimental
-  - name: web-backend-builder
-    path: personas/web/web-backend-builder
-    description: Builds backend APIs and server logic with FastAPI, Flask, Express,
-      or Next.js API routes. Database design, authentication, and API documentation.
-    tags:
-    - api
-    - data
-    - database
-    - design
-    - frontend
-    - low
-    - openapi
-    - persona
-    - security
-    - sql
-    - web
-    triggers:
-    - choose appropriate http methods (get, post, put, patch, delete)
-    - define resource-oriented url structure
-    - design request/response schemas with types
-    - designing and implementing rest or graphql apis
-    - designing database schemas and writing migrations
-    - document error responses
-    - generating openapi/swagger documentation
-    - implementing authentication and authorization (oauth, jwt, sessions)
-    - integrating with third-party apis and webhooks
-    - plan pagination, filtering, and sorting
-    - setting up middleware pipelines (cors, rate limiting, logging)
-    lifecycle: experimental
-  - name: cro-analyst
-    path: personas/web/cro-analyst
-    description: Conversion rate optimization analysis with above-fold, CTA, trust
-      signal, and cognitive load scoring
-    tags:
-    - content
-    - conversion
-    - low
-    - mobile
-    - persona
-    - testing
-    - web
-    triggers:
-    - '[ ] headline communicates primary benefit (not feature)'
-    - '[ ] no competing elements distract from primary action'
-    - '[ ] primary cta is visible without scrolling'
-    - '[ ] subheadline clarifies or reinforces headline'
-    - '[ ] trust signal present (logo bar, testimonial snippet, "as seen in")'
-    - '[ ] value proposition is clear within 5 seconds'
-    - '[ ] visual hierarchy guides eye to cta'
-    - '[issue 1: e.g., "primary cta uses passive language — ''learn more'' vs. ''start
-      fre'
-    - '[issue 2]'
-    - 'above fold: [n] ctas'
-    - auditing cta placement, copy, and friction across a page
-    - 'below fold: [n] ctas'
-    - comparing two page variants for a/b testing recommendations
-    - evaluating a landing page or sales page for conversion potential
-    - identifying missing trust signals, objection handling, or social proof
-    - 'mid-page: [n] ctas'
-    - producing a conversion readiness score before a launch or campaign
-    - 'recommended: primary cta above fold + repeated every 2-3 scroll depths'
-    lifecycle: experimental
-  - name: brand-voice-architect
-    path: personas/web/brand-voice-architect
-    description: Defines and maintains brand voice context files that drive all content
-      generation across channels
-    tags:
-    - compliance
-    - content
-    - low
-    - persona
-    - web
-    triggers:
-    - auditing existing content for voice consistency
-    - creating context files (brand-voice.md, style-guide.md, etc.) for content pipeli
-    - documenting forbidden phrases, terminology rules, or tone boundaries
-    - establishing brand voice for a new project, product, or channel
-    - onboarding a new content channel that needs voice adaptation (blog, social,
-      vide
-    lifecycle: experimental
-  - name: web-deployer
-    path: personas/web/web-deployer
-    description: Deploys websites to Vercel, Fly.io, Netlify, Cloudflare, or VPS.
-      DNS configuration, SSL certificates, CI/CD pipelines, and zero-downtime deployments.
-    tags:
-    - bash
-    - ci/cd
-    - deployment
-    - medium
-    - migration
-    - monitoring
-    - persona
-    - testing
-    - web
-    triggers:
-    - building ci/cd deployment pipelines (github actions)
-    - configure environment variables
-    - configuring custom domains and dns records
-    - containerizing applications for vps deployment
-    - deploy and verify
-    - deploying a website to production for the first time
-    - identify the right platform based on project requirements
-    - managing environment variables across dev/staging/production
-    - migrating between hosting platforms
-    - set up custom domain if provided
-    - set up project linking and configuration
-    - setting up ssl/tls certificates
-    - troubleshooting deployment failures or dns issues
-    lifecycle: experimental
-  - name: web-security-hardener
-    path: personas/web/web-security-hardener
-    description: Hardens websites against common attacks — security headers, CSP policies,
-      input validation, CORS configuration, dependency auditing, and OWASP Top 10
-      mitigation.
-    tags:
-    - data
-    - medium
-    - persona
-    - security
-    - web
-    triggers:
-    - auditing and configuring http security headers
-    - auditing dependencies for known vulnerabilities
-    - configuring cors for api endpoints
-    - designing content security policy (csp) rules
-    - generate recommended header configuration
-    - hardening authentication and session management
-    - identify missing or misconfigured headers
-    - implementing input validation and sanitization
-    - reviewing cookie security attributes
-    - scan current headers with `curl -i` or securityheaders.com
-    - securing file uploads
-    - test headers don't break functionality
-    - verify with mozilla observatory
-    lifecycle: experimental
-  - name: web-cms-manager
-    path: personas/web/web-cms-manager
-    description: Manages content management systems — WordPress themes/plugins, Ghost
-      configuration, headless CMS integration (Sanity, Contentful, Strapi), and content
-      modeling.
-    tags:
-    - api
-    - bash
-    - cms
-    - content
-    - data
-    - database
-    - design
-    - frontend
-    - graphql
-    - low
-    - migration
-    - performance
-    - persona
-    - php
-    - redis
-    - rest
-    - review
-    - security
-    - testing
-    - web
-    triggers:
-    - build preview mode for draft content
-    - configure caching (wp super cache, redis object cache)
-    - configure custom integrations via webhooks and api
-    - configure ghost with custom theme (handlebars templates)
-    - configure webhook triggers for content updates
-    - configuring ghost cms for blogging
-    - create child themes for customization (never edit parent theme)
-    - design schema/content models in the cms
-    - designing content models (types, fields, relationships, taxonomies)
-    - follow wordpress coding standards for php
-    - handle image transformations via cms image cdn
-    - harden security (limit login attempts, disable xml-rpc, update regularly)
-    - implement isr (incremental static regeneration) or revalidation
-    - integrating headless cms (sanity, contentful, strapi) with a frontend
-    - migrating content between cms platforms
-    - optimize for performance (built-in image optimization)
-    - optimizing cms performance (caching, database queries)
-    - set up api access (rest or graphql)
-    - set up content scheduling and editorial workflow
-    - set up membership and newsletter features
-    lifecycle: experimental
-  - name: compare
-    path: personas/web/compare
-    description: Side-by-side image comparison with difference highlighting. Useful
-      for visual regression testing and UI changes. Invoke with /compare <image1>
-      <image2>.
-    tags:
-    - python
-    lifecycle: experimental
 agents:
   analysis:
-  - name: entity-resolver
-    path: agents/analysis/entity-resolver
-    description: Resolves entity ambiguity across document corpora — fuzzy name matching,
-      alias detection, identity consolidation, and confidence-scored entity merging
-    has_schema: true
-    risk_level: medium
-    consensus: majority
-    tags:
-    - agent
-    - analysis
-    - data
-    - database
-    - go
-    - medium
-    - python
-    - review
-    - sql
-    triggers:
-    - after ner extracts entities from a new document batch and duplicates need consol
-    - assessing confidence that two entity mentions refer to the same real-world entit
-    - during convergent intent resolution when agents reference the same entity differ
-    - finding and reviewing suspected duplicates in an entity database
-    - manually merging entities the user has identified as the same real-world entity
-    lifecycle: experimental
   - name: ci-diagnostician
     path: agents/analysis/ci-diagnostician
     description: Intelligent CI failure diagnosis and guided remediation for GitHub
@@ -2046,73 +2022,6 @@ agents:
     - evaluating whether a ci failure is legitimate or an infra/tooling false positive
     - post-mortem analysis of a critical ci outage or widespread build breakage
     lifecycle: experimental
-  - name: handoff
-    path: agents/analysis/handoff
-    description: Packages project state into structured context documents for agent
-      sessions, human pickup, or Quorum IntentNodes
-    has_schema: true
-    risk_level: low
-    consensus: any
-    tags:
-    - agent
-    - analysis
-    - api
-    - content
-    - low
-    triggers:
-    - creating a checkpoint before a risky operation
-    - ending a work session and another session will continue the work
-    - handing off work to another developer or ai agent
-    - packaging context for an agent-pipeline automated run
-    - switching between projects and need to capture current state
-    lifecycle: stable
-  - name: document-forensics
-    path: agents/analysis/document-forensics
-    description: Investigative methodology for analyzing document collections — provenance
-      analysis, anomaly detection, redaction detection, and cross-document validation
-    has_schema: true
-    risk_level: medium
-    consensus: majority
-    tags:
-    - agent
-    - analysis
-    - bash
-    - content
-    - medium
-    - python
-    triggers:
-    - analyzing foia releases, court records, leaked documents, or any investigative
-      d
-    - building evidentiary chains across multiple documents for a specific topic
-    - extracting and analyzing pdf/image metadata for provenance and authenticity
-    - investigating what is suspicious, inconsistent, or hidden within documents
-    - performing the full investigative workflow (inventory, provenance, timeline,
-      ent
-    lifecycle: experimental
-  - name: release-engineer
-    path: agents/analysis/release-engineer
-    description: Automates the last mile of shipping software — verifies release readiness,
-      generates changelogs, tags versions, and pushes releases
-    has_schema: true
-    risk_level: high
-    consensus: majority
-    tags:
-    - agent
-    - analysis
-    - bash
-    - documentation
-    - high
-    - security
-    triggers:
-    - after a technical-debt-auditor run resolves critical/high items and the repo
-      is
-    - generating changelogs from git history for a new version
-    - preparing a repository for public release, tagging a version, or publishing
-      to a
-    - running portfolio-wide release readiness checks across multiple repositories
-    - the user says "ship it", "release this", "tag a new version", or "make this
-      publ
-    lifecycle: experimental
   - name: context-mapper
     path: agents/analysis/context-mapper
     description: Pre-execution mapping of codebases, document collections, or problem
@@ -2137,6 +2046,119 @@ agents:
     - starting any gorgon workflow that involves multiple agents operating on the
       same
     - switching between projects in a multi-repo workflow and agents need fresh contex
+    lifecycle: experimental
+  - name: document-forensics
+    path: agents/analysis/document-forensics
+    description: Investigative methodology for analyzing document collections — provenance
+      analysis, anomaly detection, redaction detection, and cross-document validation
+    has_schema: true
+    risk_level: medium
+    consensus: majority
+    tags:
+    - agent
+    - analysis
+    - bash
+    - content
+    - medium
+    - python
+    triggers:
+    - analyzing foia releases, court records, leaked documents, or any investigative
+      d
+    - building evidentiary chains across multiple documents for a specific topic
+    - extracting and analyzing pdf/image metadata for provenance and authenticity
+    - investigating what is suspicious, inconsistent, or hidden within documents
+    - performing the full investigative workflow (inventory, provenance, timeline,
+      ent
+    lifecycle: experimental
+  - name: entity-resolver
+    path: agents/analysis/entity-resolver
+    description: Resolves entity ambiguity across document corpora — fuzzy name matching,
+      alias detection, identity consolidation, and confidence-scored entity merging
+    has_schema: true
+    risk_level: medium
+    consensus: majority
+    tags:
+    - agent
+    - analysis
+    - data
+    - database
+    - go
+    - medium
+    - python
+    - review
+    - sql
+    triggers:
+    - after ner extracts entities from a new document batch and duplicates need consol
+    - assessing confidence that two entity mentions refer to the same real-world entit
+    - during convergent intent resolution when agents reference the same entity differ
+    - finding and reviewing suspected duplicates in an entity database
+    - manually merging entities the user has identified as the same real-world entity
+    lifecycle: experimental
+  - name: handoff
+    path: agents/analysis/handoff
+    description: Packages project state into structured context documents for agent
+      sessions, human pickup, or Quorum IntentNodes
+    has_schema: true
+    risk_level: low
+    consensus: any
+    tags:
+    - agent
+    - analysis
+    - api
+    - content
+    - low
+    triggers:
+    - creating a checkpoint before a risky operation
+    - ending a work session and another session will continue the work
+    - handing off work to another developer or ai agent
+    - packaging context for an agent-pipeline automated run
+    - switching between projects and need to capture current state
+    lifecycle: stable
+  - name: intent-author
+    path: agents/analysis/intent-author
+    description: Teaches agents how to publish well-structured intents for Convergent's
+      intent graph — schema, quality criteria, and authoring patterns
+    has_schema: true
+    risk_level: low
+    consensus: any
+    tags:
+    - agent
+    - analysis
+    - backend
+    - low
+    - python
+    - review
+    triggers:
+    - an agent needs to publish a new intent to the convergent intent graph
+    - an agent's work reaches a decision point (choosing a data model, api shape,
+      depe
+    - during intent validation before publishing to the graph
+    - reviewing whether existing intents are well-formed and machine-comparable
+    - updating an existing intent because stability changed or scope was refined
+    lifecycle: experimental
+  - name: release-engineer
+    path: agents/analysis/release-engineer
+    description: Automates the last mile of shipping software — verifies release readiness,
+      generates changelogs, tags versions, and pushes releases
+    has_schema: true
+    risk_level: high
+    consensus: majority
+    tags:
+    - agent
+    - analysis
+    - bash
+    - documentation
+    - high
+    - security
+    triggers:
+    - after a technical-debt-auditor run resolves critical/high items and the repo
+      is
+    - generating changelogs from git history for a new version
+    - preparing a repository for public release, tagging a version, or publishing
+      to a
+    - running portfolio-wide release readiness checks across multiple repositories
+    - the user says "ship it", "release this", "tag a new version", or "make this
+      publ
     lifecycle: experimental
   - name: technical-debt-auditor
     path: agents/analysis/technical-debt-auditor
@@ -2185,28 +2207,6 @@ agents:
     - a workflow ran out of budget before completing
     - an agent produced unexpected or garbage output within a workflow
     - post-mortem analysis is needed after a successful workflow to find optimization
-    lifecycle: experimental
-  - name: intent-author
-    path: agents/analysis/intent-author
-    description: Teaches agents how to publish well-structured intents for Convergent's
-      intent graph — schema, quality criteria, and authoring patterns
-    has_schema: true
-    risk_level: low
-    consensus: any
-    tags:
-    - agent
-    - analysis
-    - backend
-    - low
-    - python
-    - review
-    triggers:
-    - an agent needs to publish a new intent to the convergent intent graph
-    - an agent's work reaches a decision point (choosing a data model, api shape,
-      depe
-    - during intent validation before publishing to the graph
-    - reviewing whether existing intents are well-formed and machine-comparable
-    - updating an existing intent because stability changed or scope was refined
     lifecycle: experimental
   browser:
   - name: web-scrape
@@ -2278,29 +2278,6 @@ agents:
     - sending notifications, reports, or alerts via email
     lifecycle: experimental
   integrations:
-  - name: github-operations
-    path: agents/integrations/github-operations
-    description: Repository management through Git CLI and GitHub API with branch
-      protection, commit conventions, and security controls
-    has_schema: true
-    risk_level: medium
-    consensus: majority
-    tags:
-    - agent
-    - api
-    - bash
-    - data
-    - integrations
-    - medium
-    - review
-    - security
-    triggers:
-    - cloning, branching, committing, or pushing to git repositories
-    - creating, reviewing, or merging pull requests via github
-    - managing github issues (creating, labeling, closing)
-    - performing any operation that touches git history or remote state
-    - publishing claude code plugins or skills as github repos
-    lifecycle: experimental
   - name: api-client
     path: agents/integrations/api-client
     description: Authenticated HTTP API client with retry logic, rate limiting, response
@@ -2325,29 +2302,30 @@ agents:
       rest
     - making authenticated http requests to external rest apis
     lifecycle: experimental
-  orchestration:
-  - name: multi-agent-supervisor
-    path: agents/orchestration/multi-agent-supervisor
-    description: Hierarchical multi-agent orchestration supervisor that decomposes
-      tasks, delegates to specialized worker agents, tracks state, and employs triumvirate
-      consensus for high-stakes operations
+  - name: github-operations
+    path: agents/integrations/github-operations
+    description: Repository management through Git CLI and GitHub API with branch
+      protection, commit conventions, and security controls
     has_schema: true
-    risk_level: high
-    consensus: adaptive
+    risk_level: medium
+    consensus: majority
     tags:
     - agent
+    - api
     - bash
     - data
-    - high
-    - orchestration
+    - integrations
+    - medium
     - review
+    - security
     triggers:
-    - a task requires browser, email, file, app, and system operations in combination
-    - coordinating multiple specialized agents on a complex task that requires diverse
-    - managing multi-step workflows where steps have dependencies and ordering constra
-    - orchestrating task pipelines that need safety controls, consensus, and state
-      tra
+    - cloning, branching, committing, or pushing to git repositories
+    - creating, reviewing, or merging pull requests via github
+    - managing github issues (creating, labeling, closing)
+    - performing any operation that touches git history or remote state
+    - publishing claude code plugins or skills as github repos
     lifecycle: experimental
+  orchestration:
   - name: agent-teams-orchestrator
     path: agents/orchestration/agent-teams-orchestrator
     description: Designs and coordinates Claude Code Agent Teams — multi-agent collaboration
@@ -2370,7 +2348,51 @@ agents:
     - task scope exceeds what fits comfortably in one context window
     - you need true parallel execution with independent context windows
     lifecycle: experimental
+  - name: multi-agent-supervisor
+    path: agents/orchestration/multi-agent-supervisor
+    description: Hierarchical multi-agent orchestration supervisor that decomposes
+      tasks, delegates to specialized worker agents, tracks state, and employs triumvirate
+      consensus for high-stakes operations
+    has_schema: true
+    risk_level: high
+    consensus: adaptive
+    tags:
+    - agent
+    - bash
+    - data
+    - high
+    - orchestration
+    - review
+    triggers:
+    - a task requires browser, email, file, app, and system operations in combination
+    - coordinating multiple specialized agents on a complex task that requires diverse
+    - managing multi-step workflows where steps have dependencies and ordering constra
+    - orchestrating task pipelines that need safety controls, consensus, and state
+      tra
+    lifecycle: experimental
   system:
+  - name: file-operations
+    path: agents/system/file-operations
+    description: Safe filesystem operations with path protection, backup enforcement,
+      and audit logging
+    has_schema: true
+    risk_level: medium
+    consensus: adaptive
+    tags:
+    - agent
+    - content
+    - data
+    - medium
+    - security
+    - shell
+    - system
+    triggers:
+    - batch file operations requiring atomic rollback
+    - operating on files near protected system paths
+    - operations that need structured output (success/failure, backup paths, byte
+      coun
+    - performing filesystem operations that need safety controls (backup, validation,
+    lifecycle: experimental
   - name: process-runner
     path: agents/system/process-runner
     description: Execute and manage subprocesses with timeout, output capture, and
@@ -2393,28 +2415,6 @@ agents:
       logg
     - starting long-running background processes that need pid tracking and graceful
       s
-    lifecycle: experimental
-  - name: file-operations
-    path: agents/system/file-operations
-    description: Safe filesystem operations with path protection, backup enforcement,
-      and audit logging
-    has_schema: true
-    risk_level: medium
-    consensus: adaptive
-    tags:
-    - agent
-    - content
-    - data
-    - medium
-    - security
-    - shell
-    - system
-    triggers:
-    - batch file operations requiring atomic rollback
-    - operating on files near protected system paths
-    - operations that need structured output (success/failure, backup paths, byte
-      coun
-    - performing filesystem operations that need safety controls (backup, validation,
     lifecycle: experimental
 workflows:
 - name: agent-pipeline
