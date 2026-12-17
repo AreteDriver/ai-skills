@@ -10,7 +10,7 @@ Give the reviewer a sample change that removes a retry limit. Ask it to identify
 
 This is a suggested exercise. Results depend on the model and context. Keep the final review with the engineer responsible for the change.
 
-[![Validate Skills](https://github.com/Arete-Consortium/ai-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/Arete-Consortium/ai-skills/actions/workflows/validate-skills.yml)
+[![Validate Skills](https://github.com/AreteDriver/ai-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/AreteDriver/ai-skills/actions/workflows/validate-skills.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude-Code-blueviolet)](https://claude.ai/code)
 
@@ -25,7 +25,7 @@ Claude is powerful but generic. For specialized work you end up re-explaining co
 ## Quickstart
 
 ```bash
-git clone https://github.com/Arete-Consortium/ai-skills.git
+git clone https://github.com/AreteDriver/ai-skills.git
 cd ai-skills
 
 # Install a single skill
@@ -279,7 +279,7 @@ See `workflow-schema.yaml` for the full schema definition.
 ### Installer (recommended)
 
 ```bash
-git clone https://github.com/Arete-Consortium/ai-skills.git
+git clone https://github.com/AreteDriver/ai-skills.git
 cd ai-skills
 
 # Install a single persona
@@ -322,7 +322,7 @@ ln -s $(pwd)/personas/engineering/code-reviewer ~/.claude/skills/code-reviewer
 
 ```markdown
 # CLAUDE.md
-See skills from: https://github.com/Arete-Consortium/ai-skills
+See skills from: https://github.com/AreteDriver/ai-skills
 
 Active skills:
 - senior-software-engineer (always on for code tasks)
