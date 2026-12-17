@@ -4,7 +4,7 @@
 # Used by Gorgon's SkillLibrary loader to discover and validate skills.
 
 schema_version: 1.0.0
-repository: Arete-Consortium/ai-skills
+repository: AreteDriver/ai-skills
 personas:
   api:
   - name: api-tester

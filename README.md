@@ -1,30 +1,18 @@
-> **Part of the Arete Stack**  
-> These skills operationalize [The Human Stack](https://github.com/AreteDriver/the-human-stack) methodology — evidence-graded engineering practices for AI systems. For the broader ecosystem (cost observability, orchestration, governance), see [github.com/AreteDriver](https://github.com/AreteDriver).
-
 # AI Skills
 
-[![Validate Skills](https://github.com/Arete-Consortium/ai-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/Arete-Consortium/ai-skills/actions/workflows/validate-skills.yml)
+**Reusable instructions for coding assistants · Reference collection**
+
+Start with the [code reviewer](personas/engineering/code-reviewer/SKILL.md). Read its instructions and compare them with your team's review checklist before installing anything.
+
+## Try a small review
+
+Give the reviewer a sample change that removes a retry limit. Ask it to identify the change, explain how a persistent failure affects the caller and suggest a regression test. Look for a concrete reference to the removed limit and a test that terminates after a known number of attempts.
+
+This is a suggested exercise. Results depend on the model and context. Keep the final review with the engineer responsible for the change.
+
+[![Validate Skills](https://github.com/AreteDriver/ai-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/AreteDriver/ai-skills/actions/workflows/validate-skills.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude-Code-blueviolet)](https://claude.ai/code)
-[![Skills](https://img.shields.io/badge/Skills-147-blue)]()
-
-**Production-ready skills for Claude Code personas, agent orchestration, and orchestrated workflows.**
-
----
-
-## What Is the Arete Stack?
-
-The Arete Stack is a set of interoperable tools for building, deploying, and operating AI systems with discipline:
-
-- **ai-skills** (this repo) — Operationalized engineering practices as Claude Code skills and agent capabilities
-- **[ai-spend](https://github.com/AreteDriver/ai-spend)** — Cost observability across providers (`htop` for AI spend)
-- **[agent-lint](https://github.com/AreteDriver/agent-lint)** — Workflow YAML cost estimation + anti-pattern detection
-- **[animus](https://github.com/AreteDriver/animus)** — Personal AI operating environment with evidence-graded maturity
-- **[the-human-stack](https://github.com/AreteDriver/the-human-stack)** — The methodology reference itself
-
-Skills are the fastest way to start. Install a bundle, open Claude Code, and the methodology is active in your session.
-
----
 
 ## The Problem
 
@@ -37,7 +25,7 @@ Claude is powerful but generic. For specialized work you end up re-explaining co
 ## Quickstart
 
 ```bash
-git clone https://github.com/Arete-Consortium/ai-skills.git
+git clone https://github.com/AreteDriver/ai-skills.git
 cd ai-skills
 
 # Install a single skill
@@ -307,7 +295,7 @@ See `workflow-schema.yaml` for the full schema definition.
 ### Installer (recommended)
 
 ```bash
-git clone https://github.com/Arete-Consortium/ai-skills.git
+git clone https://github.com/AreteDriver/ai-skills.git
 cd ai-skills
 
 # Install a single persona
@@ -350,7 +338,7 @@ ln -s $(pwd)/personas/engineering/code-reviewer ~/.claude/skills/code-reviewer
 
 ```markdown
 # CLAUDE.md
-See skills from: https://github.com/Arete-Consortium/ai-skills
+See skills from: https://github.com/AreteDriver/ai-skills
 
 Active skills:
 - senior-software-engineer (always on for code tasks)
@@ -452,7 +440,6 @@ Agent skills additionally require:
 
 ## Related Projects
 
-- **[animus](https://github.com/AreteDriver/animus)** — The AI operating environment these skills target
 - **[mcp-manager](https://github.com/AreteDriver/mcp-manager)** — MCP server lifecycle manager (`pip install arete-mcp`)
 - **[the-human-stack](https://github.com/AreteDriver/the-human-stack)** — The methodology reference that governs skill design
 

@@ -4,7 +4,7 @@
 
 **Type**: Skill library — Claude Code personas, agent capabilities, workflow templates, hooks, and plugins
 **Owner**: Arete-Consortium
-**Repo**: github.com/Arete-Consortium/ai-skills (public, MIT)
+**Repo**: github.com/AreteDriver/ai-skills (public, MIT)
 **Purpose**: Production-ready, installable skills that transform Claude Code into specialized personas, define typed agent capabilities for orchestration frameworks, and coordinate multi-step workflows via the WHY/WHAT/HOW framework.
 
 **Scale**: 147 skills across personas / agents / workflows (counts from `registry.yaml`). Installable per-skill, per-bundle, or wholesale into `~/.claude/`.
