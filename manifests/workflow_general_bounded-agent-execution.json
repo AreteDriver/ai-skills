@@ -1,0 +1,22 @@
+{
+  "skill_id": "workflow.general.bounded-agent-execution",
+  "type": "workflow",
+  "category": "general",
+  "name": "bounded-agent-execution",
+  "path": "workflows/bounded-agent-execution",
+  "description": "Run a scoped engineering task through a local or remote model harness with explicit authority, resource limits, independent verification, and recoverable pause/resume state.",
+  "has_schema": true,
+  "has_references": false,
+  "version": "1.0.0",
+  "phase": "execution",
+  "lifecycle": "experimental",
+  "tags": [
+    "general",
+    "workflow"
+  ],
+  "triggers": [
+    "qualifying a local worker before allowing repository changes",
+    "recovering a paused or interrupted agent run",
+    "running an engineering work order through a model harness"
+  ]
+}

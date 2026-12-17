@@ -4,10 +4,10 @@
   "category": "claude-code",
   "name": "session-memory-manager",
   "path": "personas/claude-code/session-memory-manager",
-  "description": "Manages Claude Code's persistent memory system \u2014 auto-memory files, cross-session context, project memory directories, and task handoff protocols. Use when organizing session memory, creating handoff documents, managing MEMORY.md files, or establishing continuity between Claude Code sessions.",
+  "description": "Organize project memory notes, prune stale knowledge, and preserve cross-session continuity. Use for MEMORY.md and topic files; use handoff for a single-session snapshot.",
   "has_schema": false,
   "has_references": false,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "lifecycle": "experimental",
   "tags": [
     "bash",

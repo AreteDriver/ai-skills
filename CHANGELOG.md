@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Experimental bounded-agent-execution workflow for scoped harness execution,
+  independent verification, and recoverable pause/resume.
+- Experimental memory-provider-qualification workflow for installed-source
+  identity, retrieval relevance, freshness, isolation, and recovery pilots.
+- Typed workflow interfaces, golden examples, and regression eval fixtures.
+
+### Changed
+- Test guidance preserves exact pytest node IDs, first failures, bounded reruns,
+  commit identity, collection errors, and the limits of focused evidence.
+- Handoffs preserve cross-host checkout identity, worker ownership, pending
+  verification, budgets, and copyable commands.
+- Memory and supervisor guidance separates retrieved context, deliberation,
+  execution authority, and acceptance evidence.
+- Regenerated the catalog and corrected repository identity and visible counts.
+
+### Fixed
+- Catalog generation sorts manifests independently of filesystem enumeration order.
+- CI installs pytest before running installer integration tests in the eval job.
+- Skill validation now handles BSD/macOS frontmatter extraction and recognizes
+  nested eval fixture directories as supporting resources.
+- Escaped quotes in the security hook's protected-config pattern so the hook
+  parses and blocks quoted filenames; added four regression checks.
+
 ## [1.0.0] - 2026-02-14
 
 ### Added

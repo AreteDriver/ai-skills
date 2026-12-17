@@ -1,0 +1,26 @@
+type: object
+required: [target, attempts, conclusion, next_action]
+properties:
+  target:
+    type: object
+    required: [commit, dirty, environment, scope]
+    properties:
+      commit: {type: string}
+      dirty: {type: boolean}
+      environment: {type: string}
+      scope: {type: string}
+  attempts:
+    type: array
+    items:
+      type: object
+      required: [command, status, evidence]
+      properties:
+        command: {type: string}
+        status:
+          type: string
+          enum: [passed, failed, collection-error, timed-out, interrupted, blocked]
+        evidence: {type: string}
+        collected: {type: integer, minimum: 0}
+        rerun_reason: {type: string}
+  conclusion: {type: string}
+  next_action: {type: string}

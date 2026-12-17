@@ -1,10 +1,10 @@
 {
   "generated_at": "auto",
-  "total": 145,
+  "total": 147,
   "by_type": {
     "persona": 114,
     "agent": 18,
-    "workflow": 13
+    "workflow": 15
   },
   "skill_ids": [
     "agent.analysis.ci-diagnostician",
@@ -140,6 +140,7 @@
     "persona.web.web-security-hardener",
     "persona.web.web-seo-optimizer",
     "workflow.general.agent-pipeline",
+    "workflow.general.bounded-agent-execution",
     "workflow.general.conductor",
     "workflow.general.context-mapping",
     "workflow.general.evaluation",
@@ -147,6 +148,7 @@
     "workflow.general.feature-implementation",
     "workflow.general.feature-pipeline",
     "workflow.general.goal",
+    "workflow.general.memory-provider-qualification",
     "workflow.general.production",
     "workflow.general.release-engineering",
     "workflow.general.session-end",

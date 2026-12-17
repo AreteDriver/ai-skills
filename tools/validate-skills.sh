@@ -68,7 +68,7 @@ for base_dir in personas agents workflows; do
         while IFS= read -r -d '' dir; do
             # Skip reference directories and category directories
             dir_basename="$(basename "$dir")"
-            if [ "$dir_basename" = "references" ] || [ "$dir_basename" = "sub-agents" ] || [ "$dir_basename" = "examples" ]; then
+            if [ "$dir_basename" = "references" ] || [ "$dir_basename" = "sub-agents" ] || [ "$dir_basename" = "examples" ] || [ "$dir_basename" = "evals" ]; then
                 continue
             fi
 
@@ -111,7 +111,7 @@ for skill_dir in "${skill_dirs[@]}"; do
     fi
 
     # Extract frontmatter
-    frontmatter=$(sed -n '2,/^---$/p' "$skill_md" | head -n -1)
+    frontmatter=$(sed -n '2,/^---$/p' "$skill_md" | sed '$d')
 
     # Check for name field
     if ! echo "$frontmatter" | grep -q "^name:"; then

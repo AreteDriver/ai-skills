@@ -367,11 +367,10 @@ personas:
     lifecycle: experimental
   - name: session-memory-manager
     path: personas/claude-code/session-memory-manager
-    description: Manages Claude Code's persistent memory system — auto-memory files,
-      cross-session context, project memory directories, and task handoff protocols.
-      Use when organizing session memory, creating handoff documents, managing MEMORY.md
-      files, or establishing continuity between Claude Code sessions.
-    version: 2.0.0
+    description: Organize project memory notes, prune stale knowledge, and preserve
+      cross-session continuity. Use for MEMORY.md and topic files; use handoff for
+      a single-session snapshot.
+    version: 2.1.0
     tags:
     - bash
     - claude-code
@@ -724,10 +723,17 @@ personas:
     lifecycle: experimental
   - name: test
     path: personas/devops/test
-    description: Run pytest with coverage summary. Provides quick feedback on test
-      status and coverage. Invoke with /test or /test <path>.
+    description: Run project tests with reproducible command, checkout, collection,
+      failure, rerun, and coverage evidence. Use for focused pytest verification or
+      test-result reporting.
+    has_schema: true
+    version: 1.1.0
     tags:
     - bash
+    triggers:
+    - investigating failed, flaky, or unexpectedly uncollected pytest tests
+    - reporting what a candidate commit has actually passed
+    - running a focused test selection or project verification suite
     lifecycle: experimental
   domain:
   - name: apple-dev-best-practices
@@ -2433,6 +2439,21 @@ workflows:
   - repos with well-defined issue templates and coding conventions (claude.md)
   - setting up automated agent implementation in a github repository
   lifecycle: experimental
+- name: bounded-agent-execution
+  path: workflows/bounded-agent-execution
+  description: Run a scoped engineering task through a local or remote model harness
+    with explicit authority, resource limits, independent verification, and recoverable
+    pause/resume state.
+  has_schema: true
+  phase: execution
+  tags:
+  - general
+  - workflow
+  triggers:
+  - qualifying a local worker before allowing repository changes
+  - recovering a paused or interrupted agent run
+  - running an engineering work order through a model harness
+  lifecycle: experimental
 - name: conductor
   path: workflows/conductor
   description: Context-driven development workflow — interactive setup, spec generation,
@@ -2532,6 +2553,21 @@ workflows:
     + goal-gate hooks via a repo-root .goal-active sentinel. Invoke with /goal.
   phase: full-lifecycle
   lifecycle: experimental
+- name: memory-provider-qualification
+  path: workflows/memory-provider-qualification
+  description: Qualify an existing persistent memory or retrieval tool before integrating
+    it into an agent workflow, checking installed-source identity, relevance, provenance,
+    isolation, and recovery.
+  has_schema: true
+  phase: evaluation
+  tags:
+  - general
+  - workflow
+  triggers:
+  - comparing installed behavior with an improved development checkout
+  - deciding whether to reuse a memory provider or consolidate overlapping implement
+  - evaluating an installed memory cli, mcp server, or retrieval service
+  lifecycle: experimental
 - name: production
   path: workflows/production
   description: Production-mode prompt scaffold. Use when the decision is made and
@@ -2604,8 +2640,8 @@ workflows:
 stats:
   total_personas: 114
   total_agents: 18
-  total_workflows: 13
-  total_skills: 145
+  total_workflows: 15
+  total_skills: 147
   categories:
     persona:
       api: 4
@@ -2623,4 +2659,4 @@ stats:
       integrations: 2
       orchestration: 2
       system: 2
-    workflow: 13
+    workflow: 15

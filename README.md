@@ -10,7 +10,7 @@ Give the reviewer a sample change that removes a retry limit. Ask it to identify
 
 This is a suggested exercise. Results depend on the model and context. Keep the final review with the engineer responsible for the change.
 
-[![Validate Skills](https://github.com/Arete-Consortium/ai-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/Arete-Consortium/ai-skills/actions/workflows/validate-skills.yml)
+[![Validate Skills](https://github.com/AreteDriver/ai-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/AreteDriver/ai-skills/actions/workflows/validate-skills.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude-Code-blueviolet)](https://claude.ai/code)
 
@@ -25,7 +25,7 @@ Claude is powerful but generic. For specialized work you end up re-explaining co
 ## Quickstart
 
 ```bash
-git clone https://github.com/Arete-Consortium/ai-skills.git
+git clone https://github.com/AreteDriver/ai-skills.git
 cd ai-skills
 
 # Install a single skill
@@ -64,6 +64,22 @@ code-reviewer
 ![ai-skills 2-minute terminal demo](docs/assets/ai-skills-2-minute-demo.svg)
 
 **See it in action:** Ask Claude to review a function with SQL injection — with the skill loaded, you get severity-ranked findings with line references and concrete fixes instead of vague suggestions.
+
+## Reliable Agent Operations
+
+Recent engineering lessons are available as focused workflows:
+
+| Skill | Use |
+|---|---|
+| [bounded-agent-execution](workflows/bounded-agent-execution/SKILL.md) | Scoped local/remote harness runs, independent verification, and pause/resume recovery |
+| [memory-provider-qualification](workflows/memory-provider-qualification/SKILL.md) | Verify installed-source identity, retrieval relevance, freshness, isolation, and recovery |
+| [test](personas/devops/test/SKILL.md) | Exact pytest selection, preserved rerun history, and commit-specific evidence |
+| [handoff](agents/analysis/handoff/SKILL.md) | Cross-host checkout identity, worker state, and copyable next commands |
+
+Install a workflow with `./tools/install.sh --workflow bounded-agent-execution`
+or `./tools/install.sh --workflow memory-provider-qualification`.
+The new workflows remain experimental. Golden fixtures check expected reports;
+they do not establish live model behavior or production readiness.
 
 ## Feedback Loop
 
@@ -127,7 +143,7 @@ Now open Claude Code — your pirate engineer is ready. See the full [Quickstart
 │  (how Claude    │ (what agents  │ (multi-step   │
 │   behaves)      │  agents do)   │  execution)   │
 ├─────────────────┼───────────────┼───────────────┤
-│ 114 skills      │ 17 skills     │ 13 workflows  │
+│ 114 skills      │ 18 skills     │ 15 workflows  │
 │ SKILL.md only   │ SKILL.md +    │ SKILL.md +    │
 │                 │ schema.yaml   │ schema.yaml   │
 └─────────────────┴───────────────┴───────────────┘
@@ -138,7 +154,7 @@ Now open Claude Code — your pirate engineer is ready. See the full [Quickstart
 
 > **Full catalog:** See [docs/generated/catalog-personas.md](docs/generated/catalog-personas.md) for the complete, auto-generated list of all 114 personas.
 > **Full catalog:** See [docs/generated/catalog-agents.md](docs/generated/catalog-agents.md) for all 17 agents.
-> **Full catalog:** See [docs/generated/catalog-workflows.md](docs/generated/catalog-workflows.md) for all 13 workflows.
+> **Full catalog:** See [docs/generated/catalog-workflows.md](docs/generated/catalog-workflows.md) for all 15 workflows.
 
 ### Featured Engineering (7)
 
@@ -279,7 +295,7 @@ See `workflow-schema.yaml` for the full schema definition.
 ### Installer (recommended)
 
 ```bash
-git clone https://github.com/Arete-Consortium/ai-skills.git
+git clone https://github.com/AreteDriver/ai-skills.git
 cd ai-skills
 
 # Install a single persona
@@ -322,7 +338,7 @@ ln -s $(pwd)/personas/engineering/code-reviewer ~/.claude/skills/code-reviewer
 
 ```markdown
 # CLAUDE.md
-See skills from: https://github.com/Arete-Consortium/ai-skills
+See skills from: https://github.com/AreteDriver/ai-skills
 
 Active skills:
 - senior-software-engineer (always on for code tasks)

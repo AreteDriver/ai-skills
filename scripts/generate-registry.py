@@ -20,7 +20,7 @@ MANIFESTS_DIR = os.path.join(REPO_ROOT, "manifests")
 def _load_manifests():
     """Load all individual manifest files."""
     manifests = []
-    for path in sorted(glob.glob(os.path.join(MANIFESTS_DIR, "*.json"))):
+    for path in glob.glob(os.path.join(MANIFESTS_DIR, "*.json")):
         if os.path.basename(path) == "_index.json":
             continue
         with open(path) as f:
@@ -34,7 +34,7 @@ def _build_registry(manifests):
     agents = {}
     workflows = []
 
-    for m in manifests:
+    for m in sorted(manifests, key=lambda item: item["skill_id"]):
         if m["type"] == "persona":
             cat = m["category"]
             entry = {

@@ -1,86 +1,69 @@
 ---
 name: test
-description: Run pytest with coverage summary. Provides quick feedback on test status and coverage. Invoke with /test or /test <path>.
+version: "1.1.0"
+description: Run project tests with reproducible command, checkout, collection, failure, rerun, and coverage evidence. Use for focused pytest verification or test-result reporting.
 lifecycle: experimental
 ---
+# Test
 
-# Test Skill
+## When to Use
 
-Run project tests with pytest and show coverage summary.
+Use this skill when:
+- Running a focused test selection or project verification suite
+- Investigating failed, flaky, or unexpectedly uncollected pytest tests
+- Reporting what a candidate commit has actually passed
 
-## Usage
+## Establish the test target
 
-```
-/test                    # Run all tests
-/test tests/test_foo.py  # Run specific file
-/test -k "test_name"     # Run matching tests
-/test --cov              # With coverage report
-```
+Read project instructions and test configuration. Identify the repository,
+worktree, branch, commit, dirty changes, interpreter/environment, and required
+services. Use the project's configured test runner; do not assume a src layout,
+install dependencies, or enable coverage plugins without checking the environment.
 
-## Process
+Choose checks proportional to the change and run required project gates.
+Do not imply that a focused run verifies the full suite.
 
-1. **Detect test framework**
-   ```bash
-   # Check for pytest
-   [ -f pyproject.toml ] && grep -q pytest pyproject.toml && echo "pytest"
-   [ -f setup.cfg ] && grep -q pytest setup.cfg && echo "pytest"
-   [ -d tests ] && echo "has tests dir"
-   ```
+## Collect before interpreting
 
-2. **Run tests with coverage**
-   ```bash
-   # Activate venv if exists
-   [ -d .venv ] && source .venv/bin/activate
+For exact pytest selection, use the node IDs produced by collection, including
+class names and parameter IDs. Preserve IDs as separate arguments; quote shell
+metacharacters such as brackets. A function name or line range is not necessarily
+an executable node ID.
 
-   # Run pytest with coverage
-   pytest -v --tb=short --cov=src --cov-report=term-missing
-
-   # Or minimal run
-   pytest -v --tb=short
-   ```
-
-3. **Report summary**
-   - Total tests: passed/failed/skipped
-   - Coverage percentage
-   - Failed test names if any
-
-## Quick Commands
+For example, after inspecting repository configuration:
 
 ```bash
-# Fast run (no coverage)
-pytest -x -q
-
-# With coverage
-pytest --cov=. --cov-report=term-missing
-
-# Specific test
-pytest tests/test_foo.py::TestClass::test_method -v
-
-# Run failed tests only
-pytest --lf
-
-# Run tests matching pattern
-pytest -k "test_login or test_auth"
+python -m pytest --collect-only -q tests/test_parser.py
+python -m pytest 'tests/test_parser.py::TestParser::test_parse[empty]' -q
 ```
 
-## Output Format
+A missing node ID, collection/import error, zero collected tests, or interrupted
+run is not a passing test. Record it separately from assertion failures and fix
+the selection or environment before drawing a correctness conclusion.
 
-```
-===== test session starts =====
-collected 45 items
+## Preserve attempt history
 
-tests/test_core.py ........ [18%]
-tests/test_api.py ......... [38%]
-tests/test_ui.py .......... [60%]
+Capture the exact command, exit status, selected and collected counts, outcomes,
+elapsed time, and log location. Preserve the first failure before rerunning.
+Keep each rerun's result and reason; a later pass does not erase the failure.
 
-===== 45 passed in 2.34s =====
+Use bounded reruns to investigate an intermittent failure. Do not rerun until
+green or call a test stable because one retry passed. Describe observed flakiness
+and any unresolved cause. Cached last-failed selection can omit tests, so record
+its scope and do not substitute it for the required acceptance selection.
 
-Coverage: 87%
-Missing: src/utils.py:45-50, src/api.py:120
-```
+## Report evidence
 
-## Troubleshooting
+State:
+- Checkout/commit and whether uncommitted changes were included
+- Command, environment, and selection scope
+- Collected, passed, failed, skipped, xfailed, and rerun outcomes when available
+- Collection errors, timeouts, missing services, or other incomplete evidence
+- Coverage scope and measurement only when actually collected
+- What the result establishes and what remains unverified
 
-- **No tests found**: Check pytest.ini or pyproject.toml for testpaths
-- **Import errors**: Ensure `pip install -e .` was run
-- **Qt tests failing**: Use `QT_QPA_PLATFORM=offscreen pytest`
+Never invent counts or combine results from different commits into one green
+baseline. A mocked or synthetic trial establishes only the exercised behavior.
+For a failure, give the exact executable node ID and next diagnostic action.
+
+See [examples/golden-001.md](examples/golden-001.md) for a rerun report.

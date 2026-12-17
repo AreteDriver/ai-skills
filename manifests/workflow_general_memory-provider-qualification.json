@@ -1,0 +1,22 @@
+{
+  "skill_id": "workflow.general.memory-provider-qualification",
+  "type": "workflow",
+  "category": "general",
+  "name": "memory-provider-qualification",
+  "path": "workflows/memory-provider-qualification",
+  "description": "Qualify an existing persistent memory or retrieval tool before integrating it into an agent workflow, checking installed-source identity, relevance, provenance, isolation, and recovery.",
+  "has_schema": true,
+  "has_references": false,
+  "version": "1.0.0",
+  "phase": "evaluation",
+  "lifecycle": "experimental",
+  "tags": [
+    "general",
+    "workflow"
+  ],
+  "triggers": [
+    "comparing installed behavior with an improved development checkout",
+    "deciding whether to reuse a memory provider or consolidate overlapping implement",
+    "evaluating an installed memory cli, mcp server, or retrieval service"
+  ]
+}
