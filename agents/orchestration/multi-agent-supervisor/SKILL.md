@@ -1,6 +1,6 @@
 ---
 name: multi-agent-supervisor
-version: "2.0.0"
+version: "2.1.0"
 lifecycle: experimental
 description: "Hierarchical multi-agent orchestration supervisor that decomposes tasks, delegates to specialized worker agents, tracks state, and employs triumvirate consensus for high-stakes operations"
 metadata: {"openclaw": {"emoji": "🧩", "os": ["darwin", "linux", "win32"]}}
@@ -314,3 +314,15 @@ If this skill's protocol is violated:
 - Human escalation must include: what was attempted, what failed, what's needed
 - Keep decomposition proportional to task complexity — don't over-split simple tasks
 - When using Agent Teams, account for the ~Nx token cost multiplier
+
+## Execution and Verification Authority
+
+Consensus is deliberation, not permission to exceed the user's authorization.
+Keep the worker's proposal separate from the verifier's acceptance evidence and
+from any policy or human authority controlling side effects. Do not let a worker
+approve its own patch or grant itself broader access.
+
+For local-model or recoverable harness execution, use bounded-agent-execution when
+available. Preserve task/run identity, checkout and candidate identity, resource
+limits, pending verification, and worker ownership through pause/resume. Verify
+quiescence before reporting a safe pause; reconcile drift before restarting.

@@ -22,6 +22,7 @@ Alphabetical, faceted index of all skills with tags and triggers.
 | [arete-studio-strategy-os](../../personas/domain/arete-studio-strategy-os/SKILL.md) | persona | domain | domain, infrastructure, low, persona |
 | [backup](../../personas/devops/backup/SKILL.md) | persona | devops | bash, data, devops, ini, low, persona, testing |
 | [board-of-advisors](../../personas/domain/board-of-advisors/SKILL.md) | persona | domain |  |
+| [bounded-agent-execution](../../workflows/bounded-agent-execution/SKILL.md) | workflow | execution | general, workflow |
 | [brand-voice-architect](../../personas/web/brand-voice-architect/SKILL.md) | persona | web | compliance, content, low, persona, web |
 | [build](../../personas/devops/build/SKILL.md) | persona | devops | bash |
 | [changelog](../../personas/devops/changelog/SKILL.md) | persona | devops | bash |
@@ -85,6 +86,7 @@ Alphabetical, faceted index of all skills with tags and triggers.
 | [lint](../../personas/devops/lint/SKILL.md) | persona | devops | bash, toml |
 | [logs](../../personas/devops/logs/SKILL.md) | persona | devops | bash, python, rust |
 | [mcp-server-builder](../../personas/claude-code/mcp-server-builder/SKILL.md) | persona | claude-code | api, bash, claude-code, content, data, debugging, design, low |
+| [memory-provider-qualification](../../workflows/memory-provider-qualification/SKILL.md) | workflow | evaluation | general, workflow |
 | [mentor-linux](../../personas/domain/mentor-linux/SKILL.md) | persona | domain | documentation, domain, go, linux, low, performance, persona |
 | [migrate](../../personas/engineering/migrate/SKILL.md) | persona | engineering | bash, python |
 | [mock](../../personas/engineering/mock/SKILL.md) | persona | engineering | python |

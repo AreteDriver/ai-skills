@@ -3,10 +3,10 @@
 
 # Skill Counts
 
-- **Total skills**: 145
+- **Total skills**: 147
 - **Personas**: 114
 - **Agents**: 18
-- **Workflows**: 13
+- **Workflows**: 15
 
 ## By Category
 
@@ -29,4 +29,4 @@
 - system: 2
 
 ### Workflows
-- Total: 13
+- Total: 15

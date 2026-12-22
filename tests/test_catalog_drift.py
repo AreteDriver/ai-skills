@@ -282,3 +282,25 @@ def test_readme_bundle_commands_valid():
     found = re.findall(r'install\.sh\s+--bundle\s+([a-zA-Z0-9_-]+)', readme)
     invalid = [b for b in found if b not in valid_bundles]
     assert not invalid, f"README references invalid bundles: {invalid}"
+
+
+def test_registry_independent_of_manifest_discovery_order():
+    """Filesystem enumeration order must not change generated catalogs."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "generate_registry", os.path.join(REPO_ROOT, "scripts", "generate-registry.py")
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    manifests = [
+        {"skill_id": "persona.devops.zeta", "type": "persona", "category": "devops",
+         "name": "zeta", "path": "personas/devops/zeta", "description": "Zeta"},
+        {"skill_id": "persona.devops.alpha", "type": "persona", "category": "devops",
+         "name": "alpha", "path": "personas/devops/alpha", "description": "Alpha"},
+        {"skill_id": "agent.system.worker", "type": "agent", "category": "system",
+         "name": "worker", "path": "agents/system/worker", "description": "Worker"},
+    ]
+    forward = module._build_registry(manifests)
+    reverse = module._build_registry(list(reversed(manifests)))
+    assert forward == reverse
+    assert [item["name"] for item in forward["personas"]["devops"]] == ["alpha", "zeta"]

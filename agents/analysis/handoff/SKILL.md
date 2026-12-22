@@ -1,6 +1,6 @@
 ---
 name: handoff
-version: "1.0.0"
+version: "1.1.0"
 lifecycle: stable
 description: "Packages project state into structured context documents for agent sessions, human pickup, or Quorum IntentNodes"
 metadata: {"openclaw": {"emoji": "📋", "os": ["darwin", "linux", "win32"]}}
@@ -219,3 +219,23 @@ Before reporting a handoff as complete, verify:
 - The "Immediate Next Action" section is mandatory and must be actionable
 - Handoffs are ephemeral session state, not permanent documentation
 - Always create in `.claude/handoffs/` unless the user specifies another location
+
+## Cross-Host and Paused-Run Handoffs
+
+When work crosses hosts or resumes a harness run, add the host, authoritative
+checkout/worktree, branch, base and candidate commits, interpreter/executable,
+task/run ID, and log/checkpoint paths. Distinguish a local draft from a pushed
+branch and a verified candidate from merged main.
+
+Record the last completed work order, pending verification finding, consumed and
+remaining budget, worker/lease status, and whether quiescence was confirmed.
+Do not describe a checkpoint flag alone as proof of a safe pause.
+
+Provide the next commands in separate copyable fenced blocks with the target host
+and working directory stated outside the block. Use commands confirmed against
+that checkout's help or configuration. Mark unresolved placeholders explicitly;
+never invent flags or mix commands for different hosts.
+
+The receiving session must check repository drift and worker ownership before
+resuming. Carry existing authorization forward, while preserving its scope and
+budget; do not restart completed side effects or reset limits on session change.

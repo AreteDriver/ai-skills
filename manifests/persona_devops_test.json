@@ -4,13 +4,17 @@
   "category": "devops",
   "name": "test",
   "path": "personas/devops/test",
-  "description": "Run pytest with coverage summary. Provides quick feedback on test status and coverage. Invoke with /test or /test <path>.",
-  "has_schema": false,
+  "description": "Run project tests with reproducible command, checkout, collection, failure, rerun, and coverage evidence. Use for focused pytest verification or test-result reporting.",
+  "has_schema": true,
   "has_references": false,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "lifecycle": "experimental",
   "tags": [
     "bash"
   ],
-  "triggers": []
+  "triggers": [
+    "investigating failed, flaky, or unexpectedly uncollected pytest tests",
+    "reporting what a candidate commit has actually passed",
+    "running a focused test selection or project verification suite"
+  ]
 }

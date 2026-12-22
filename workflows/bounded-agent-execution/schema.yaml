@@ -1,0 +1,27 @@
+name: bounded-agent-execution
+version: "1.0.0"
+type: workflow
+phase: execution
+inputs:
+  objective:
+    type: string
+    required: true
+  target:
+    type: string
+    required: true
+    description: Authorized repository/worktree or memory implementation and pilot corpus
+  constraints:
+    type: object
+    required: true
+    description: Authorized scope, resource limits, permitted effects, and stopping conditions
+outputs:
+  report:
+    type: object
+    fields:
+      identity: {type: object}
+      verdict: {type: string}
+      evidence: {type: array, items: string}
+      limitations: {type: array, items: string}
+      next_action: {type: string}
+risk_level: medium
+consensus: none

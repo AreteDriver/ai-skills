@@ -20,6 +20,7 @@
 | [arete-studio-strategy-os](../../personas/domain/arete-studio-strategy-os/SKILL.md) | persona | domain | experimental |  | ✓ | domain, infrastructure, low, persona |
 | [backup](../../personas/devops/backup/SKILL.md) | persona | devops | experimental |  | ✓ | bash, data, devops, ini, low |
 | [board-of-advisors](../../personas/domain/board-of-advisors/SKILL.md) | persona | domain | experimental |  | ✓ |  |
+| [bounded-agent-execution](../../workflows/bounded-agent-execution/SKILL.md) | workflow | execution | experimental | ✓ | ✓ | general, workflow |
 | [brand-voice-architect](../../personas/web/brand-voice-architect/SKILL.md) | persona | web | experimental |  | ✓ | compliance, content, low, persona, web |
 | [build](../../personas/devops/build/SKILL.md) | persona | devops | experimental |  | ✓ | bash |
 | [changelog](../../personas/devops/changelog/SKILL.md) | persona | devops | experimental |  | ✓ | bash |
@@ -81,6 +82,7 @@
 | [lint](../../personas/devops/lint/SKILL.md) | persona | devops | experimental |  | ✓ | bash, toml |
 | [logs](../../personas/devops/logs/SKILL.md) | persona | devops | experimental |  | ✓ | bash, python, rust |
 | [mcp-server-builder](../../personas/claude-code/mcp-server-builder/SKILL.md) | persona | claude-code | experimental |  | ✓ | api, bash, claude-code, content, data |
+| [memory-provider-qualification](../../workflows/memory-provider-qualification/SKILL.md) | workflow | evaluation | experimental | ✓ | ✓ | general, workflow |
 | [mentor-linux](../../personas/domain/mentor-linux/SKILL.md) | persona | domain | experimental |  | ✓ | documentation, domain, go, linux, low |
 | [migrate](../../personas/engineering/migrate/SKILL.md) | persona | engineering | experimental |  | ✓ | bash, python |
 | [mock](../../personas/engineering/mock/SKILL.md) | persona | engineering | experimental |  | ✓ | python |
@@ -125,7 +127,7 @@
 | [streamlit](../../personas/domain/streamlit/SKILL.md) | persona | domain | experimental |  | ✓ | data, dockerfile, domain, low, persona |
 | [systemd](../../personas/devops/systemd/SKILL.md) | persona | devops | experimental |  | ✓ | bash, devops, ini, low, persona |
 | [technical-debt-auditor](../../agents/analysis/technical-debt-auditor/SKILL.md) | agent | analysis | experimental | ✓ | ✓ | agent, analysis, bash, ci/cd, data |
-| [test](../../personas/devops/test/SKILL.md) | persona | devops | experimental |  | ✓ | bash |
+| [test](../../personas/devops/test/SKILL.md) | persona | devops | experimental | ✓ | ✓ | bash |
 | [tie-dye-business-coach](../../personas/domain/tie-dye-business-coach/SKILL.md) | persona | domain | experimental |  | ✓ | analytics, content, conversion, domain, go |
 | [types](../../personas/engineering/types/SKILL.md) | persona | engineering | experimental |  | ✓ | python |
 | [web-analytics](../../personas/web/web-analytics/SKILL.md) | persona | web | experimental |  | ✓ | analytics, data, javascript, low, migration |
